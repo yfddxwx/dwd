@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gemini 4 — 3D Apple Keynote Style 1080×1080 Film</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Google Sans","SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei UI",sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #wrap {
+    width: 1080px; height: 1080px;
+    transform-origin: center center;
+    position: relative;
+    overflow: hidden;
+    background: #000;
+  }
+  #gl3d, #ov2d {
+    position: absolute; inset: 0;
+    width: 1080px; height: 1080px;
+    display: block;
+  }
+  #gl3d { z-index: 1; }
+  #stage3d {
+    position: absolute; inset: 0;
+    z-index: 2;
+    perspective: 1150px;
+    perspective-origin: 50% 50%;
+    pointer-events: none;
+  }
+  #ov2d { z-index: 3; pointer-events: none; }
+
+  .s3d-scene {
+    position: absolute; inset: 0;
+    display: none; align-items: center; justify-content: center;
+    transform-style: preserve-3d;
+  }
+
+  /* ---------- Act 3: 真 3D 悬浮元素工作站 ---------- */
+  .s3d-slab {
+    position: relative;
+    width: 860px; height: 580px;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .slab-back {
+    position: absolute; inset: 0;
+    border-radius: 44px;
+    background: linear-gradient(135deg, #c2cde0 0%, #525d70 48%, #222836 100%);
+    border: 1.5px solid rgba(255,255,255,0.38);
+    box-shadow: 0 42px 95px rgba(10,20,48,0.34);
+  }
+  .slab-front {
+    position: absolute; inset: 0;
+    border-radius: 44px;
+    background: #070b16;
+    border: 2.5px solid rgba(160,200,255,0.24);
+    padding: 20px;
+    overflow: hidden;
+    transform: translateZ(1px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.38);
+  }
+  #g3-screen {
+    width: 820px; height: 540px;
+    border-radius: 26px;
+    display: block;
+  }
+  .slab-glare {
+    position: absolute; top: -20%; left: 10%;
+    width: 48%; height: 150%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.16) 50%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  .g3-float-badge {
+    position: absolute; left: 48px; top: 44px;
+    transform: translateZ(52px);
+    background: rgba(10,16,32,0.84);
+    border: 1px solid rgba(130,190,255,0.32);
+    backdrop-filter: blur(14px);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font: 600 13.5px/1 "SF Mono","Cascadia Mono",Consolas,monospace;
+    letter-spacing: 0.08em;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 18px 36px rgba(0,0,0,0.45);
+  }
+  .g3-float-badge i {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: #4285F4; box-shadow: 0 0 12px #4285F4;
+    display: block;
+  }
+  .g3-pills {
+    position: absolute; left: -12px; right: -12px; bottom: -102px;
+    display: flex; justify-content: space-between; gap: 20px;
+    transform-style: preserve-3d;
+  }
+  .g3-pill {
+    flex: 1; height: 84px;
+    background: rgba(255,255,255,0.95);
+    border: 1px solid rgba(255,255,255,0.9);
+    border-radius: 24px;
+    padding: 0 20px;
+    display: flex; align-items: center; gap: 14px;
+    box-shadow: 0 24px 50px rgba(10,20,44,0.16), 0 4px 0 #d5deec;
+    transform: translateZ(68px);
+  }
+  .g3-pill span { width: 13px; height: 13px; border-radius: 50%; flex-shrink: 0; }
+  .g3-pill b { display: block; font: 600 18px/1.2 "PingFang SC","Microsoft YaHei UI",sans-serif; color: #1d1d1f; }
+  .g3-pill em { display: block; font: 600 10.5px/1.3 "SF Mono","Cascadia Mono",monospace; font-style: normal; color: #5f6368; margin-top: 4px; letter-spacing: .06em; }
+
+  /* ---------- Act 5: 真 3D Google Gemini Bento Wall ---------- */
+  .bento-wall {
+    width: 970px; height: 896px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: 326px 268px 250px;
+    gap: 22px;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  .bento-card { position: relative; transform-style: preserve-3d; border-radius: 36px; }
+  #gb1 { grid-column: 1 / 9; }
+  #gb2 { grid-column: 9 / 13; }
+  #gb3 { grid-column: 1 / 5; }
+  #gb4 { grid-column: 5 / 13; }
+  #gb5 { grid-column: 1 / 7; }
+  #gb6 { grid-column: 7 / 13; }
+
+  .b-depth {
+    position: absolute; inset: 0;
+    border-radius: 36px;
+    background: linear-gradient(135deg, #98a8c2, #303a4f);
+    transform: translateZ(-16px);
+    box-shadow: 0 36px 75px rgba(15,26,52,0.20);
+  }
+  .b-white .b-depth { background: linear-gradient(135deg, #e5eaf4, #bcc6d8); }
+  .b-gblue .b-depth { background: #0e4ab8; }
+  .b-gemini .b-depth { background: #5a2c9c; }
+
+  .b-face {
+    position: relative; width: 100%; height: 100%;
+    border-radius: 36px; padding: 32px 34px; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    transform: translateZ(1px);
+    border: 1.5px solid rgba(255,255,255,0.28);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.36);
+  }
+  .b-hero .b-face {
+    background: radial-gradient(circle at 88% 16%, rgba(66,133,244,0.52), rgba(155,114,203,0.25) 46%, #070b16 78%);
+    color: #fff;
+  }
+  .b-gblue .b-face { background: linear-gradient(145deg, #4285F4, #1A56D6); color: #fff; }
+  .b-gemini .b-face { background: linear-gradient(135deg, #4E6EF2 0%, #9B72CB 52%, #D96570 100%); color: #fff; }
+  .b-white .b-face { background: #FFFFFF; color: #1D1D1F; border-color: rgba(255,255,255,0.95); }
+  .b-dark .b-face { background: linear-gradient(145deg, #161c2a, #0a0e18); color: #fff; }
+
+  .b-glare {
+    position: absolute; top: -20%; left: 0; width: 42%; height: 160%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0) 100%);
+    pointer-events: none;
+  }
+  .b-kicker { font: 600 14.5px/1 "SF Mono","Cascadia Mono",monospace; letter-spacing: .07em; opacity: 0.68; }
+  .b-kicker-d { font: 600 13.5px/1 "SF Mono","Cascadia Mono",monospace; letter-spacing: .07em; color: #5f6368; }
+  .b-big-grad {
+    font: 800 96px/1 "Google Sans","SF Pro Display","Segoe UI",sans-serif;
+    letter-spacing: -0.03em;
+    background: linear-gradient(95deg, #62B4FF, #9B72CB, #E86A80, #5EE2FF);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .b-big-w { font: 800 84px/1 "Google Sans","SF Pro Display","Segoe UI",sans-serif; letter-spacing: -0.03em; }
+  .b-big-d { font: 700 28px/1 "Google Sans","SF Pro Display","Segoe UI",sans-serif; color: #1D1D1F; }
+  .b-cn-d { font: 700 25px/1.1 "PingFang SC","Microsoft YaHei UI",sans-serif; color: #1D1D1F; }
+  .b-sub { font: 500 20.5px/1.3 "PingFang SC","Microsoft YaHei UI",sans-serif; opacity: 0.92; }
+  .b-sub-sm { font: 500 21px/1.3 "PingFang SC","Microsoft YaHei UI",sans-serif; opacity: 0.90; }
+  .b-cyan { font: 500 21px/1.2 "PingFang SC","Microsoft YaHei UI",sans-serif; color: #52E5FF; }
+  .b-xhigh {
+    font: 800 72px/1 "Google Sans","SF Pro Display","Segoe UI",sans-serif;
+    letter-spacing: -0.02em;
+    background: linear-gradient(95deg, #4285F4, #9B72CB, #D96570);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+
+  .b-bars { display: flex; align-items: center; gap: 14px; height: 96px; }
+  .b-bars i {
+    flex: 1; border-radius: 999px; display: block; height: 48px;
+    background: linear-gradient(180deg, #4285F4, #9B72CB, #D96570);
+  }
+  .b-bars i:nth-child(3n) { background: linear-gradient(180deg, #FBBC05, #EA4335); }
+  .b-bars i:nth-child(3n+2) { background: linear-gradient(180deg, #34A853, #4285F4); }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gl3d" width="1080" height="1080"></canvas>
+  <div id="stage3d"></div>
+  <canvas id="ov2d" width="1080" height="1080"></canvas>
+</div>
+
+<script src="gemini-logo.js"></script>
+<script src="gemini-3d-gl.js"></script>
+<script src="gemini-3d-stage.js"></script>
+<script>
+(function () {
+  const wrap = document.getElementById('wrap');
+  function fit() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    wrap.style.transform = `scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  const gl3d = window.createGemini3DGL(document.getElementById('gl3d'));
+  const stage = window.createGemini3DStage(
+    document.getElementById('stage3d'),
+    document.getElementById('ov2d')
+  );
+
+  window.GEMINI_FILM = {
+    ready: true,
+    duration: stage.duration,
+    _manual: false,
+    seek(t) {
+      this._manual = true;
+      gl3d.render(t);
+      stage.render(t);
+    }
+  };
+
+  const P = new URLSearchParams(location.search);
+  if (P.has('t')) {
+    window.GEMINI_FILM.seek(parseFloat(P.get('t')) || 0);
+  } else {
+    let t0 = performance.now();
+    function loop(now) {
+      if (window.GEMINI_FILM._manual) return;
+      const gt = ((now - t0) / 1000) % stage.duration;
+      gl3d.render(gt);
+      stage.render(gt);
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+</body>
+</html>
