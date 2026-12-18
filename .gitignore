@@ -15,3 +15,6 @@ gpt-6.3-astra-blockbuster/audio/final_master.wav
 gpt-6.3-astra-blockbuster/engine/plates.js
 gpt-6.3-astra-apple/final/apple_beat_128bpm.wav
 gemini-4-apple/final/gemini_beat_128bpm.wav
+claude-fable-5.2/final/claude_beat_118bpm.wav
+gemini-helium-google-9x16/final/helium_google_132bpm.wav
+gemini-helium-google-9x16/final/helium_master_vo.wav

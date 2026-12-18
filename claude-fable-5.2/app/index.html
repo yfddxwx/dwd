@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Claude Fable 5.2 · Anthropic Official Launch Film (1080×1080 60fps)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #141413;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Georgia","Noto Serif SC","Palatino Linotype",serif;
+  }
+  #wrap {
+    position: relative;
+    width: min(100vw, 100vh, 1080px);
+    height: min(100vw, 100vh, 1080px);
+    overflow: hidden;
+    background: #F4F1EA;
+  }
+  #gl, #overlay {
+    position: absolute; inset: 0;
+    width: 1080px; height: 1080px;
+    transform-origin: 0 0;
+  }
+  #gl { z-index: 1; }
+  #stage3d {
+    position: absolute; inset: 0;
+    width: 1080px; height: 1080px;
+    z-index: 2; pointer-events: none;
+    transform-origin: 0 0;
+    overflow: hidden;
+  }
+  #overlay { z-index: 3; pointer-events: none; }
+
+  /* ---------- 真 3D 透视摄影棚（Anthropic 暖羊皮纸与精装胡桃/香槟铝工业美学） ---------- */
+  .s3d-scene {
+    position: absolute; inset: 0;
+    display: none; align-items: center; justify-content: center;
+    perspective: 1600px;
+    perspective-origin: 50% 48%;
+  }
+
+  /* ACT 3: 真 3D 倾斜悬浮双栏 Claude.ai × Claude Code 精装工作台 */
+  .c3-slab {
+    position: relative;
+    width: 856px; height: 576px;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+  }
+  .c3-back {
+    position: absolute; inset: 0;
+    border-radius: 34px;
+    background: linear-gradient(145deg, #3A3631, #1C1A18 46%, #454039 82%, #191715);
+    border: 1px solid rgba(250,245,235,0.22);
+    box-shadow: 0 56px 110px rgba(20,18,14,0.34);
+  }
+  .c3-front {
+    position: absolute; inset: 0;
+    border-radius: 34px;
+    background: #1C1B18;
+    border: 1.5px solid rgba(250,245,235,0.26);
+    padding: 16px;
+    overflow: hidden;
+    transform: translateZ(1px);
+    box-shadow: inset 0 1px 0 rgba(255,250,242,0.24);
+  }
+  #c3-screen {
+    width: 100%; height: 100%;
+    border-radius: 22px;
+    display: block;
+  }
+  .c3-glare {
+    position: absolute; inset: -40%;
+    background: linear-gradient(108deg, transparent 36%, rgba(255,248,236,0.16) 49%, rgba(255,248,236,0.03) 56%, transparent 66%);
+    pointer-events: none;
+  }
+  .c3-badge {
+    position: absolute; top: 30px; left: 34px;
+    transform: translateZ(46px);
+    background: rgba(250,249,245,0.94);
+    border: 1px solid rgba(20,20,19,0.12);
+    border-radius: 999px;
+    padding: 8px 18px;
+    display: flex; align-items: center; gap: 9px;
+    color: #141413;
+    font: 600 13px/1 "Cascadia Mono","Consolas",monospace;
+    letter-spacing: 0.04em;
+    box-shadow: 0 14px 32px rgba(20,18,14,0.18);
+  }
+  .c3-badge i {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #D97757; box-shadow: 0 0 10px rgba(217,119,87,0.8);
+    display: inline-block;
+  }
+  .c3-pills {
+    position: absolute; left: -24px; right: -24px; bottom: -102px;
+    display: flex; gap: 18px;
+    transform-style: preserve-3d;
+  }
+  .c3-pill {
+    flex: 1;
+    background: #FAF9F5;
+    border: 1px solid #DDD7CA;
+    border-radius: 22px;
+    padding: 16px 18px;
+    display: flex; align-items: center; gap: 13px;
+    box-shadow: 0 26px 52px rgba(20,18,14,0.14), inset 0 1px 0 #FFFFFF;
+    transform-style: preserve-3d;
+  }
+  .c3-pill span { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; }
+  .c3-pill b { display: block; font: 600 18px/1.22 "Noto Serif SC","Georgia",serif; color: #141413; }
+  .c3-pill em { display: block; font: 600 10.5px/1.3 "Cascadia Mono","Consolas",monospace; font-style: normal; color: #7C766B; margin-top: 3px; }
+
+  /* ACT 5: 真 3D 倾斜飞越 Anthropic 暖羊皮纸精装 Bento Wall */
+  .cb-wall {
+    width: 956px;
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: 222px;
+    gap: 20px;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+  #cb1 { grid-column: span 8; }
+  #cb2 { grid-column: span 4; }
+  #cb3 { grid-column: span 4; }
+  #cb4 { grid-column: span 8; }
+  #cb5 { grid-column: span 6; }
+  #cb6 { grid-column: span 6; }
+
+  .cb-card {
+    position: relative;
+    border-radius: 30px;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+  }
+  .cb-depth {
+    position: absolute; inset: 0;
+    border-radius: 30px;
+    transform: translateZ(-14px);
+    background: rgba(20,18,14,0.22);
+    filter: blur(1px);
+  }
+  .cb-face {
+    position: absolute; inset: 0;
+    border-radius: 30px;
+    padding: 28px 32px;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 28px 54px rgba(20,18,14,0.12), inset 0 1px 0 rgba(255,252,246,0.35);
+  }
+  .cb-glare {
+    position: absolute; inset: -30%;
+    background: linear-gradient(108deg, transparent 36%, rgba(255,250,240,0.18) 50%, transparent 64%);
+    pointer-events: none;
+  }
+  .cb-charcoal .cb-face { background: linear-gradient(145deg, #1E1D1A, #121110); color: #FAF9F5; border: 1px solid rgba(250,245,235,0.10); }
+  .cb-clay     .cb-face { background: linear-gradient(145deg, #DF8162, #C96442); color: #FAF9F5; border: 1px solid rgba(255,244,234,0.20); }
+  .cb-sienna   .cb-face { background: linear-gradient(135deg, #C76240 0%, #9E472C 58%, #6D3422 100%); color: #FAF9F5; border: 1px solid rgba(255,244,234,0.16); }
+  .cb-ivory    .cb-face { background: linear-gradient(160deg, #FCFBF8, #F1ECE2); color: #141413; border: 1px solid #DED8CA; }
+
+  .cb-kicker   { font: 600 12.5px/1 "Cascadia Mono","Consolas",monospace; letter-spacing: 0.08em; color: rgba(250,249,245,0.68); }
+  .cb-kicker-d { font: 600 12.5px/1 "Cascadia Mono","Consolas",monospace; letter-spacing: 0.08em; color: #7C766B; }
+  .cb-big-clay {
+    font: 700 84px/1 "Georgia","Noto Serif SC",serif;
+    letter-spacing: -0.025em;
+    background: linear-gradient(92deg, #FAF9F5 0%, #F2B59A 48%, #D97757 100%);
+    -webkit-background-clip: text; color: transparent;
+  }
+  .cb-big-w { font: 700 72px/1 "Georgia","Noto Serif SC",serif; letter-spacing: -0.025em; color: #FAF9F5; }
+  .cb-xhigh {
+    font: 700 60px/1 "Georgia",serif;
+    letter-spacing: -0.02em;
+    color: #D97757;
+  }
+  .cb-big-d { font: 600 26px/1.15 "Georgia","Noto Serif SC",serif; color: #141413; }
+  .cb-sub    { font: 500 17.5px/1.3 "Noto Serif SC","Microsoft YaHei UI",serif; color: rgba(250,249,245,0.82); }
+  .cb-sub-sm { font: 500 16.5px/1.3 "Noto Serif SC","Microsoft YaHei UI",serif; color: rgba(250,249,245,0.90); }
+  .cb-sage   { font: 600 18.5px/1.3 "Noto Serif SC","Microsoft YaHei UI",serif; color: #9BB67D; }
+  .cb-cn-d   { font: 600 20px/1.3 "Noto Serif SC","Microsoft YaHei UI",serif; color: #2B2A27; }
+
+  .cb-bars { display: flex; align-items: center; justify-content: center; gap: 12px; height: 92px; }
+  .cb-bars i {
+    display: block; width: 17px; border-radius: 9px;
+    background: linear-gradient(180deg, #D97757, #E7A082);
+  }
+  .cb-bars i:nth-child(3n+2) { background: linear-gradient(180deg, #788C5D, #9CB082); }
+  .cb-bars i:nth-child(3n)   { background: linear-gradient(180deg, #6A9BCC, #8FB6DD); }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="gl" width="1080" height="1080"></canvas>
+  <div id="stage3d"></div>
+  <canvas id="overlay" width="1080" height="1080"></canvas>
+</div>
+
+<script src="./claude-logo.js"></script>
+<script src="./claude-3d-gl.js"></script>
+<script src="./claude-3d-stage.js"></script>
+<script>
+(() => {
+  const wrap = document.getElementById('wrap');
+  const glCanvas = document.getElementById('gl');
+  const stageEl = document.getElementById('stage3d');
+  const ovCanvas = document.getElementById('overlay');
+
+  function fit() {
+    const s = wrap.clientWidth / 1080;
+    glCanvas.style.transform = `scale(${s})`;
+    stageEl.style.transform = `scale(${s})`;
+    ovCanvas.style.transform = `scale(${s})`;
+  }
+  window.addEventListener('resize', fit);
+  fit();
+
+  const glEngine = window.createClaude3DGL(glCanvas);
+  const stage = window.createClaude3DStage(stageEl, ovCanvas);
+
+  let manual = false, startTs = null, curTime = 0;
+
+  function renderAt(t) {
+    curTime = Math.max(0, Math.min(stage.duration - 0.0001, t));
+    glEngine.render(curTime);
+    stage.render(curTime);
+  }
+
+  window.CLAUDE_FILM = {
+    duration: stage.duration,
+    seek(t) { manual = true; renderAt(t); },
+    play() { manual = false; startTs = performance.now() - curTime * 1000; }
+  };
+
+  function loop(now) {
+    if (!manual) {
+      if (startTs === null) startTs = now;
+      const elapsed = ((now - startTs) / 1000) % stage.duration;
+      renderAt(elapsed);
+    }
+    requestAnimationFrame(loop);
+  }
+  renderAt(0);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
