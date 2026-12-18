@@ -1,14 +1,25 @@
-# GPT-6.3 Astra · 1080×1080 宣传短片项目
+# GPT-6.3 Astra · 1080×1080 宣传短片合集
 
-本项目包含两套原生 **1080×1080** 方形规格的 **GPT-6.3 Astra** 宣传短片制作工程与成片：
+本项目包含三套原生 **1080×1080** 方形规格的 **GPT-6.3 Astra** 宣传短片工程与成品：
 
-## 1. IMAX 院线大片版（`gpt-6.3-astra-blockbuster/`）
+## 1. 3D 苹果发布会 60fps 版（`gpt-6.3-astra-apple/`）
+
+- **最终成片**：`gpt-6.3-astra-apple/final/GPT-6.3-Astra-Apple-1080x1080-60fps.mp4`（33.75s · **真 60fps** · 128 BPM · H.264 High@L4.2 BT.709 · 48kHz AAC 立体声）
+- **核心亮点**：
+  - 官方 OpenAI 六瓣互锁花结精确矢量路径与 512×512 欧氏 SDF 实时挤出 3D 拉丝钛金雕塑（`app/openai-logo.js`、`app/apple-3d-gl.js`）
+  - 3D 倾斜悬浮钛金显示设备、3D 雕刻玻璃开关与 Z 轴错落三环计时盘、3D 飞越 Apple Bento Wall、白棚 3D 玻璃圆柱基准对比（`app/apple-3d-stage.js`）
+  - 128 BPM 律动电音 + 毫秒级苹果触感 UI 音效（`tools/render-apple-audio.mjs`）
+
+### 重新构建与导出
+```powershell
+node gpt-6.3-astra-apple/tools/render-apple-audio.mjs
+node gpt-6.3-astra-apple/tools/render-apple-video.mjs --mode video --fps 60
+```
+
+## 2. IMAX 院线科幻大片版（`gpt-6.3-astra-blockbuster/`）
 
 - **最终成片**：`gpt-6.3-astra-blockbuster/final/GPT-6.3-Astra-IMAX-1080x1080.mp4`（45.6s · 30fps · H.264 High@L4.1 BT.709 · 48kHz AAC 立体声）
-- **技术管线**：
-  - 3 幕 8K 影视概念实拍底板（`keyframes/`）+ RTX GPU WebGL2/GLSL 实时体积光/声波畸变/超光速穿梭特效
-  - 3 幕纯 GPU 实时 3D Raymarching 奇观（24H 熔金 `∞` 黑海雕塑、相对论 Gargantua 黑洞、液态铬金六芒星极光海镜）
-  - 5 段真人质感中文电影旁白（`audio/vo01..05.wav`）+ 46s 管弦铜管 BRAAAM 配乐（`tools/render-score.mjs`）+ FFmpeg 侧链闪避混音母带（`tools/mix-master.mjs`）
+- **技术管线**：3 幕 8K 概念底板 + 3 幕 RTX GPU 实时 3D Raymarching 奇观 + 5 段中文电影旁白（`audio/vo01..05.wav`）+ 46s 管弦铜管 BRAAAM 侧链混音母带。
 
 ### 重新构建与导出
 ```powershell
@@ -18,9 +29,9 @@ node gpt-6.3-astra-blockbuster/tools/mix-master.mjs
 node gpt-6.3-astra-blockbuster/tools/render-cinema.mjs --mode video --fps 30
 ```
 
-## 2. 商业 MG 动态图形交互版（`gpt-6.3-astra-promo/`）
+## 3. 商业 MG 动态图形交互版（`gpt-6.3-astra-promo/`）
 
-- **单文件离线网页版**：`gpt-6.3-astra-promo/dist/index.html`（零依赖，双击浏览器可播放，支持 `←/→`、`空格`、`O`、`M`、`F`）
+- **单文件离线网页版**：`gpt-6.3-astra-promo/dist/index.html`（零依赖，双击可播，支持 `←/→`、`空格`、`O`、`M`、`F`）
 - **MP4 成片**：`gpt-6.3-astra-promo/dist/GPT-6.3-Astra-Promo-1080x1080.mp4`（48.0s · 30fps · 1080×1080）
 
 ### 重新构建与导出
