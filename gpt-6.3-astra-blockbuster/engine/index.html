@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPT-6.3 Astra — IMAX 1080×1080 Cinema Launch Film</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #000;
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  #cinema {
+    position: relative;
+    width: 1080px; height: 1080px;
+    background: #000;
+    overflow: hidden;
+    transform-origin: center center;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1080px;
+    display: block;
+  }
+  #gl-canvas { z-index: 1; }
+  #title-canvas { z-index: 2; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="cinema">
+  <canvas id="gl-canvas" width="1080" height="1080"></canvas>
+  <canvas id="title-canvas" width="1080" height="1080"></canvas>
+</div>
+
+<script src="plates.js"></script>
+<script src="cinema-gl.js"></script>
+<script src="cinema-titles.js"></script>
+<script>
+(function () {
+  const cinema = document.getElementById('cinema');
+  function fit() {
+    const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1080);
+    cinema.style.transform = `scale(${s})`;
+  }
+  fit();
+  window.addEventListener('resize', fit);
+
+  const TOTAL = 46.0;
+  let glEngine = null;
+  let titleEngine = null;
+  let ready = false;
+
+  async function init() {
+    glEngine = await window.createCinemaGL(document.getElementById('gl-canvas'), window.ASTRA_PLATES);
+    titleEngine = window.createCinemaTitles(document.getElementById('title-canvas'));
+    ready = true;
+    window.ASTRA_CINEMA.ready = true;
+
+    const P = new URLSearchParams(location.search);
+    if (P.has('t')) {
+      window.ASTRA_CINEMA.seek(parseFloat(P.get('t')) || 0);
+    } else {
+      let t0 = performance.now();
+      function loop(now) {
+        if (window.ASTRA_CINEMA._manual) return;
+        const gt = ((now - t0) / 1000) % TOTAL;
+        glEngine.render(gt);
+        titleEngine.render(gt);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    }
+  }
+
+  window.ASTRA_CINEMA = {
+    ready: false,
+    duration: TOTAL,
+    _manual: false,
+    seek(t) {
+      this._manual = true;
+      if (!ready) return false;
+      glEngine.render(t);
+      titleEngine.render(t);
+      return true;
+    }
+  };
+
+  init().catch(err => {
+    console.error('CINEMA INIT ERROR:', err);
+    window.ASTRA_CINEMA.error = String(err);
+  });
+})();
+</script>
+</body>
+</html>

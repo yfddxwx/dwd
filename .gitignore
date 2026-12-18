@@ -1,0 +1,15 @@
+# OS & editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+
+# QA screenshots & spot-check frames (regenerable via capture scripts)
+**/snaps/
+
+# Regenerable intermediate audio / packed texture bundles
+gpt-6.3-astra-promo/dist/soundtrack.wav
+gpt-6.3-astra-blockbuster/audio/probe_*.wav
+gpt-6.3-astra-blockbuster/audio/score.wav
+gpt-6.3-astra-blockbuster/audio/final_master.wav
+gpt-6.3-astra-blockbuster/engine/plates.js

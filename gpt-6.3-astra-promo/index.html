@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPT-6.3 Astra · 1080×1080 官方风格宣传短片</title>
+<link rel="stylesheet" href="css/reel.css">
+</head>
+<body>
+
+<div id="app">
+  <div id="stage" class="ink-light">
+
+    <div id="scene-host"></div>
+    <div id="flash"></div>
+
+    <!-- ============ 1080×1080 HUD ============ -->
+    <div id="hud">
+
+      <div class="hud-tl">
+        <div class="hud-kicker"><i></i>OPENAI · DEC 2026</div>
+        <div class="hud-title">GPT-6.3 Astra<span class="sep">·</span>旗舰发布短片</div>
+        <div class="hud-sub">NATIVE MULTIMODAL · PERSISTENT REASONING · 1080×1080</div>
+      </div>
+
+      <div class="hud-tr">
+        <div class="hud-idx"><b id="hud-no">01</b><i id="hud-total">/ 06</i></div>
+        <div class="hud-sc" id="hud-sc">ACT 01 · AWAKENING</div>
+      </div>
+
+      <div class="hud-bl">
+        <div class="hud-style">
+          <span id="hud-cn">星辰觉醒</span>
+          <span id="hud-en">AURORA &amp; GLASSMORPHISM</span>
+        </div>
+        <div class="hud-desc" id="hud-desc"></div>
+        <div class="hud-tags" id="hud-tags"></div>
+        <div class="hud-work"><span class="lbl">章节</span><span id="hud-work"></span></div>
+      </div>
+
+      <div class="hud-br">
+        <div class="hud-frame" id="hud-frame">F. 000</div>
+        <div class="hud-time"><span id="hud-cur">00:00</span><em>/</em><span id="hud-dur">00:08</span></div>
+      </div>
+
+      <div class="hud-progress" id="hud-progress">
+        <div class="track"></div>
+        <div class="fill" id="hud-fill"></div>
+      </div>
+
+    </div>
+
+    <!-- ============ 6 幕总览 ============ -->
+    <div id="overview"></div>
+
+    <!-- ============ 启动页 ============ -->
+    <div id="boot">
+      <div class="boot-bg"></div>
+      <div class="boot-grid"></div>
+      <div class="boot-inner">
+        <div class="boot-kicker"><i></i>OPENAI FLAGSHIP LAUNCH FILM · 1080×1080</div>
+        <h1>GPT-6.3<br><span>Astra</span></h1>
+        <div class="boot-meta">
+          原生视听理解 · <b>24H</b> 持久自主执行 · <b>1.05M</b> 百万上下文<br>
+          六幕商业级动态图形宣传短片 · <b>48 秒</b> · 全程序化实时渲染与配乐
+        </div>
+        <button id="boot-play"><span>开始播放短片</span><i>48s · 含配乐</i></button>
+        <div class="boot-hint">← → 切换章节 · 空格 暂停 · O 总览 · M 静音 · F 全屏</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="tips">
+    <span><b>←</b><b>→</b> 切换</span>
+    <span><b>空格</b> 暂停</span>
+    <span><b>O</b> 总览</span>
+    <span><b>M</b> 静音</span>
+    <span><b>F</b> 全屏</span>
+  </div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/scenes/s01-awakening.js"></script>
+<script src="js/scenes/s02-multimodal.js"></script>
+<script src="js/scenes/s03-persistent.js"></script>
+<script src="js/scenes/s04-context.js"></script>
+<script src="js/scenes/s05-benchmarks.js"></script>
+<script src="js/scenes/s06-finale.js"></script>
+</body>
+</html>
