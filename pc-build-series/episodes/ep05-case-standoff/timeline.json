@@ -1,0 +1,323 @@
+{
+  "episodeId": "ep05-case-standoff",
+  "episodeCode": "EP05",
+  "seriesName": "零基础装机必修课",
+  "title": "机箱与铜柱安装实战：ATX 孔位防短路核对与主板安全入箱",
+  "generatedAt": "2026-12-19T12:17:00.445Z",
+  "ttsBackend": "bailian-cli",
+  "ttsModel": "qwen-audio-3.1-tts-flash",
+  "ttsVoice": "xunanchuan_v3.1",
+  "audioStatus": "voiced",
+  "voicedCues": 13,
+  "totalCues": 13,
+  "totalDuration": 153.491,
+  "scenes": [
+    {
+      "id": "intro",
+      "shortTitle": "01 实战导览",
+      "title": "主板安全请进机箱全流程",
+      "start": 0,
+      "end": 20.571,
+      "cueCount": 2,
+      "firstCueStart": 0.45
+    },
+    {
+      "id": "case_prep",
+      "shortTitle": "02 拆板分螺丝",
+      "title": "机箱平躺拆侧板 & 认清细牙粗牙",
+      "start": 20.571,
+      "end": 44.336,
+      "cueCount": 2,
+      "firstCueStart": 20.78
+    },
+    {
+      "id": "standoff_audit",
+      "shortTitle": "03 核对铜柱",
+      "title": "必查！拆除多余铜柱防主板短路",
+      "start": 44.336,
+      "end": 68.459,
+      "cueCount": 2,
+      "firstCueStart": 44.545
+    },
+    {
+      "id": "io_shield",
+      "shortTitle": "04 I/O挡板",
+      "title": "分体式 I/O 挡板防漏与防弹片避坑",
+      "start": 68.459,
+      "end": 93.21,
+      "cueCount": 2,
+      "firstCueStart": 68.668
+    },
+    {
+      "id": "mobo_entry",
+      "shortTitle": "05 斜插入箱",
+      "title": "托住散热塔先对齐 I/O 再落平",
+      "start": 93.21,
+      "end": 114.97,
+      "cueCount": 2,
+      "firstCueStart": 93.419
+    },
+    {
+      "id": "screw_torque",
+      "shortTitle": "06 对角拧固",
+      "title": "先定中心孔 → 对角轻拧 9 颗螺丝",
+      "start": 114.97,
+      "end": 136.213,
+      "cueCount": 2,
+      "firstCueStart": 115.179
+    },
+    {
+      "id": "outro",
+      "shortTitle": "07 下集预告",
+      "title": "四步复盘与 EP06 电源走线预告",
+      "start": 136.213,
+      "end": 153.491,
+      "cueCount": 1,
+      "firstCueStart": 136.422
+    }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "主板、CPU、内存、固态和散热器已经合成一块完整的核心平台，现在终于到了把它请进机箱的关键一步。",
+      "subtitle": "核心平台总成全部装齐！现在正式把主板稳稳请进中塔机箱",
+      "keywords": [
+        "核心平台总成",
+        "请进中塔机箱"
+      ],
+      "sfx": "chime",
+      "audioFile": "vo_01.wav",
+      "hasAudio": true,
+      "start": 0.45,
+      "end": 9.712,
+      "duration": 9.262,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "这一集用 3D 拆解带你走完拆板分螺丝、核对铜柱防短路、装好 I/O 挡板，以及斜插入箱对角锁螺丝。",
+      "subtitle": "3D 全拆解：分清细牙粗牙 · 删多余铜柱防短路 · 装 I/O 挡板 · 斜插对角锁固",
+      "keywords": [
+        "分清细牙粗牙",
+        "删多余铜柱防短路",
+        "I/O 挡板"
+      ],
+      "sfx": "whoosh",
+      "audioFile": "vo_02.wav",
+      "hasAudio": true,
+      "start": 10.012,
+      "end": 20.23,
+      "duration": 10.218,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_03",
+      "scene": "case_prep",
+      "ttsText": "先把机箱拆下左右两块侧板，直接平躺在桌面上，千万别立着装主板！把机箱自带的线材先全拨到背面腾空主舱。",
+      "subtitle": "准备动作：拆下左右双侧板将机箱平躺放倒，线材先拨至背舱腾空主舱！",
+      "keywords": [
+        "机箱平躺放倒",
+        "线材先拨至背舱"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_03.wav",
+      "hasAudio": true,
+      "start": 20.78,
+      "end": 30.6,
+      "duration": 9.82,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_04",
+      "scene": "case_prep",
+      "ttsText": "拿出配件螺丝袋，务必分清这两种螺丝：带宽檐、螺纹细密的是主板细牙螺丝，六角大头、螺纹稀疏的是电源和显卡粗牙螺丝，千万别混拧滑丝！",
+      "subtitle": "螺丝必分清：细密螺纹 = 主板螺丝（M3）；稀疏粗牙六角 = 电源/显卡螺丝！",
+      "keywords": [
+        "细密螺纹 = 主板螺丝",
+        {
+          "word": "千万别混拧滑丝",
+          "danger": true
+        }
+      ],
+      "sfx": "whoosh",
+      "audioFile": "vo_04.wav",
+      "hasAudio": true,
+      "start": 30.9,
+      "end": 43.995,
+      "duration": 13.095,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_05",
+      "scene": "standoff_audit",
+      "ttsText": "主板入箱前最重要的一步，核对主板托盘上的黄铜铜柱！标准 ATX 大板对应九颗铜柱，每一颗必须和主板螺丝孔一一对应。",
+      "subtitle": "最关键一步：核对机箱托盘上的黄铜铜柱，必须与主板螺丝孔 100% 一一对应！",
+      "keywords": [
+        "黄铜铜柱",
+        "100% 一一对应"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_05.wav",
+      "hasAudio": true,
+      "start": 44.545,
+      "end": 55.61,
+      "duration": 11.065,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_06",
+      "scene": "standoff_audit",
+      "ttsText": "重点避坑！如果托盘上多出一颗主板没有对应孔位的多余铜柱，必须用套筒拧下来，否则它会顶破主板背面线路，一通电直接短路烧板！",
+      "subtitle": "致命红线：发现「多余铜柱」必须立刻拧掉！否则顶住主板背面通电即短路烧毁！",
+      "keywords": [
+        {
+          "word": "多余铜柱",
+          "danger": true
+        },
+        {
+          "word": "通电即短路烧毁",
+          "danger": true
+        }
+      ],
+      "sfx": "alert",
+      "audioFile": "vo_06.wav",
+      "hasAudio": true,
+      "start": 55.91,
+      "end": 68.118,
+      "duration": 12.208,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_07",
+      "scene": "io_shield",
+      "ttsText": "接着检查机箱后方的 I/O 挡板。现在中高端主板多是一体式预装挡板，无需操心；但如果你的主板配了一块独立铁片，现在必须先装它！",
+      "subtitle": "I/O 挡板检查：一体式预装免操心；若为分体式独立铁片，务必在主板入箱前先装！",
+      "keywords": [
+        "一体式预装",
+        "分体式独立铁片",
+        "入箱前先装"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_07.wav",
+      "hasAudio": true,
+      "start": 68.668,
+      "end": 78.991,
+      "duration": 10.323,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_08",
+      "scene": "io_shield",
+      "ttsText": "把分体挡板从机箱内侧往外用力按进矩形开口，直到四边发出咔哒声卡紧；同时留神内侧金属小弹片，待会装主板时别让弹片插进 USB 或网口里！",
+      "subtitle": "从机箱内侧向外四边按出咔哒声卡死，切记别让金属弹片戳进 USB / 网口内部！",
+      "keywords": [
+        "从机箱内侧向外",
+        {
+          "word": "别让金属弹片戳进 USB",
+          "danger": true
+        }
+      ],
+      "sfx": "pop",
+      "audioFile": "vo_08.wav",
+      "hasAudio": true,
+      "start": 79.291,
+      "end": 92.869,
+      "duration": 13.578,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_09",
+      "scene": "mobo_entry",
+      "ttsText": "双手稳稳托住散热器塔体和主板边缘，轻轻把主板放进机箱，先微微斜着把后方 I/O 接口精准对准后壁挡板开口。",
+      "subtitle": "入箱手势：托住散热塔与主板边沿，先微斜将后置 I/O 接口精准贴合后壁窗口",
+      "keywords": [
+        "先微斜",
+        "后置 I/O 接口精准贴合"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_09.wav",
+      "hasAudio": true,
+      "start": 93.419,
+      "end": 103.63,
+      "duration": 10.211,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_10",
+      "scene": "mobo_entry",
+      "ttsText": "对准后再把主板右侧缓缓放平，稳稳落在九颗黄铜铜柱上；严禁把主板背面压在铜柱上来回拖刮，避免刮断精密贴片电容！",
+      "subtitle": "对准后再平稳落座 9 颗黄铜铜柱！严禁在铜柱上来回拖刮防刮伤主板背面焊点",
+      "keywords": [
+        "平稳落座 9 颗黄铜铜柱",
+        {
+          "word": "严禁来回拖刮",
+          "danger": true
+        }
+      ],
+      "sfx": "whoosh",
+      "audioFile": "vo_10.wav",
+      "hasAudio": true,
+      "start": 103.93,
+      "end": 114.629,
+      "duration": 10.699,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_11",
+      "scene": "screw_torque",
+      "ttsText": "最后锁主板细牙螺丝，有个省力秘诀：先拧最正中央那一颗定位孔把主板挂稳，再按对角线顺序把四个角和四条边依次拧上。",
+      "subtitle": "锁螺丝顺序：先拧最中央定位孔稳住主板 → 再按对角星型顺序依次拧紧其余 8 颗！",
+      "keywords": [
+        "先拧最中央定位孔",
+        "对角星型顺序"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_11.wav",
+      "hasAudio": true,
+      "start": 115.179,
+      "end": 126.424,
+      "duration": 11.245,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_12",
+      "scene": "screw_torque",
+      "ttsText": "每颗螺丝拧到刚好贴合拧不动、手腕微微发紧就立刻停手，千万别像拧轮胎一样死命猛拧，防止压裂主板多层线路！",
+      "subtitle": "手感铁律：拧到刚贴合微紧即停！严禁暴力猛拧导致螺丝滑丝或压裂主板 PCB",
+      "keywords": [
+        "刚贴合微紧即停",
+        {
+          "word": "严禁暴力猛拧",
+          "danger": true
+        }
+      ],
+      "sfx": "pop",
+      "audioFile": "vo_12.wav",
+      "hasAudio": true,
+      "start": 126.724,
+      "end": 135.872,
+      "duration": 9.148,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_13",
+      "scene": "outro",
+      "ttsText": "主板稳稳入箱大功告成！记住分清细牙螺丝、删多余铜柱、莫漏 I/O 挡板、斜插对角轻拧。下一集我们装全模组电源并理清所有供电线，记得收藏合集！",
+      "subtitle": "下集 EP06 实战：全模组电源安装 & 模组线防混插走线指南 · 收藏合集继续跟进！",
+      "keywords": [
+        "EP06",
+        "全模组电源",
+        "模组线防混插"
+      ],
+      "sfx": "chime",
+      "audioFile": "vo_13.wav",
+      "hasAudio": true,
+      "start": 136.422,
+      "end": 151.191,
+      "duration": 14.769,
+      "pauseAfterSec": 0.9
+    }
+  ]
+}

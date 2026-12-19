@@ -1,0 +1,170 @@
+{
+  "episodeId": "ep01-overview",
+  "episodeCode": "EP01",
+  "seriesName": "零基础装机必修课",
+  "title": "装机全景图：8 大核心硬件与 5 条防翻车铁律",
+  "tts": {
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice": "xunanchuan_v3.1",
+    "rate": 1.05,
+    "language": "zh",
+    "instruction": "沉稳清晰的数码科技教程解说，语速利落，吐字准确，重点避坑处自然强调"
+  },
+  "leadInSec": 0.45,
+  "tailOutSec": 1.4,
+  "scenes": [
+    { "id": "intro", "shortTitle": "01 全景导览", "title": "8 大核心硬件拓扑总览" },
+    { "id": "motherboard", "shortTitle": "02 主板四大区", "title": "主板核心接口分区图解" },
+    { "id": "core4", "shortTitle": "03 算力四大件", "title": "CPU · 内存 · 固态 · 显卡协作" },
+    { "id": "cooling_power", "shortTitle": "04 散热与风道", "title": "散热器 · 电源 · 机箱风道闭环" },
+    { "id": "tools_prep", "shortTitle": "05 装机前准备", "title": "工具清单与防静电规范" },
+    { "id": "five_rules", "shortTitle": "06 防翻车铁律", "title": "新手必背 5 条避坑红线" },
+    { "id": "outro", "shortTitle": "07 下集预告", "title": "知识清单与 EP02 预告" }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "自己买配件装电脑，其实就像拼一套带防呆接口的高精度乐高。",
+      "subtitle": "自己买配件装电脑，其实就像拼一套带防呆接口的高精度乐高",
+      "keywords": ["防呆接口", "高精度乐高"],
+      "pauseAfterMs": 320,
+      "sfx": "chime"
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "只要先摸清八大核心硬件的分工，避开五个最容易翻车的雷区，零基础也能一次点亮。",
+      "subtitle": "摸清八大核心硬件分工，避开五个翻车雷区，零基础也能一次点亮",
+      "keywords": ["八大核心硬件", "一次点亮"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_03",
+      "scene": "motherboard",
+      "ttsText": "先把主板当成整台电脑的骨架和高速公路。最上方是给 CPU 准备的插槽，右侧是四条内存通道。",
+      "subtitle": "主板是整机骨架：上方为 CPU 插槽，右侧是四条 DDR5 内存通道",
+      "keywords": ["CPU 插槽", "DDR5 内存通道"],
+      "pauseAfterMs": 320,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_04",
+      "scene": "motherboard",
+      "ttsText": "中间紧贴处理器的是 M 点 2 固态硬盘位，下方带金属加固的长条，就是独立显卡专属的 PCIe 插槽。",
+      "subtitle": "中间紧贴 CPU 是 M.2 固态位，下方金属加固条为显卡专属 PCIe×16 插槽",
+      "keywords": ["M.2 固态位", "PCIe×16 插槽"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_05",
+      "scene": "core4",
+      "ttsText": "算力和存储四大件全都插在主板上高速协同。CPU 负责核心运算，内存用来临时存放正在运行的程序。",
+      "subtitle": "四大件直插主板高速协同：CPU 负责核心运算，内存暂存运行中的程序",
+      "keywords": ["CPU", "内存"],
+      "pauseAfterMs": 280,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_06",
+      "scene": "core4",
+      "ttsText": "M 点 2 固态硬盘永久保存系统和游戏，而独立显卡专攻游戏画面渲染与 AI 算力加速。",
+      "subtitle": "M.2 固态永久保存系统与游戏，独立显卡专攻画面渲染与 AI 算力",
+      "keywords": ["M.2 固态", "独立显卡"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_07",
+      "scene": "cooling_power",
+      "ttsText": "剩下的三大件负责后勤保障：散热器压住 CPU 发热，全模组电源把市电变成稳定的直流电输送给各部件。",
+      "subtitle": "后勤三大件：散热器压制发热，全模组电源稳定输送各路直流供电",
+      "keywords": ["散热器", "全模组电源"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_08",
+      "scene": "cooling_power",
+      "ttsText": "机箱不只是固定硬件的铁壳，更决定着前进后出、下进上出的散热风道闭环。",
+      "subtitle": "机箱决定着「前进后出 · 下进上出」的黄金散热风道闭环",
+      "keywords": ["前进后出", "下进上出"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_09",
+      "scene": "tools_prep",
+      "ttsText": "动手前不需要复杂工具，一把带磁性的 PH2 十字螺丝刀，一把拧固态的小螺丝刀，外加几根扎带就够了。",
+      "subtitle": "极简工具：PH2 磁性十字螺丝刀 + PH1 小螺丝刀 + 理线扎带",
+      "keywords": ["PH2 磁性十字螺丝刀", "PH1 小螺丝刀"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_10",
+      "scene": "tools_prep",
+      "ttsText": "开箱前先摸一下金属机箱壳放掉静电，直接把主板纸盒当作临时装机工作台，防刮又绝缘。",
+      "subtitle": "开箱前先摸金属放静电，直接用主板包装盒当防静电临时工作台",
+      "keywords": ["放静电", "主板包装盒"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_11",
+      "scene": "five_rules",
+      "ttsText": "最后记住五条能救命的防翻车铁律！第一条，所有接口都有防呆缺口，对不准千万别使蛮力硬捅。",
+      "subtitle": "铁律 ①：所有接口皆有防呆缺口与金三角，对不准严禁使蛮力硬捅！",
+      "keywords": ["防呆缺口", { "word": "严禁使蛮力", "danger": true }],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_12",
+      "scene": "five_rules",
+      "ttsText": "第二条，装散热器前一定要撕掉铜底的透明保护膜，忘撕的话一开机温度就会瞬间撞墙。",
+      "subtitle": "铁律 ②：散热器底座透明保护膜必须撕掉！忘撕满载秒撞 100°C",
+      "keywords": ["透明保护膜", { "word": "必须撕掉", "danger": true }],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_13",
+      "scene": "five_rules",
+      "ttsText": "第三条，电源线务必分清 CPU 四加四供电和显卡六加二供电，两者的防呆孔位不同，绝不能混插。",
+      "subtitle": "铁律 ③：分清 CPU 4+4Pin 与显卡 PCIe 6+2Pin，严禁混插防烧毁！",
+      "keywords": ["CPU 4+4Pin", "PCIe 6+2Pin", { "word": "严禁混插", "danger": true }],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_14",
+      "scene": "five_rules",
+      "ttsText": "第四条，插两根内存时优先插第二和第四槽，也就是 A2 和 B2 槽，双通道超频更稳定。",
+      "subtitle": "铁律 ④：双内存优先插第 2、4 槽（A2 / B2），开启双通道最稳定",
+      "keywords": ["第 2、4 槽", "A2 / B2"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_15",
+      "scene": "five_rules",
+      "ttsText": "第五条，装进机箱之前，先在主板纸盒上接好关键配件最小化通电测试，确认亮屏再入箱。",
+      "subtitle": "铁律 ⑤：入箱前先在纸盒上「裸机点亮」测试，确认亮屏再拧进机箱",
+      "keywords": ["裸机点亮", "确认亮屏再拧进机箱"],
+      "pauseAfterMs": 550,
+      "sfx": "poweron"
+    },
+    {
+      "id": "vo_16",
+      "scene": "outro",
+      "ttsText": "装机全局已经打通！下一集直接进入实战，手把手教你正确安装 CPU 和主板，彻底告别压歪针脚的焦虑，记得收藏合集跟进！",
+      "subtitle": "下集 EP02 实战：CPU 与主板安装 · 彻底告别压歪针脚焦虑，记得收藏合集！",
+      "keywords": ["EP02", "CPU 与主板安装", "收藏合集"],
+      "pauseAfterMs": 900,
+      "sfx": "chime"
+    }
+  ]
+}

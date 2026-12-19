@@ -1,0 +1,143 @@
+{
+  "episodeId": "ep07-gpu-install",
+  "episodeCode": "EP07",
+  "seriesName": "零基础装机必修课",
+  "title": "显卡安装与防烧实战：卡扣检查、12V-2x6 插到底与支架防弯",
+  "tts": {
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice": "xunanchuan_v3.1",
+    "rate": 1.05,
+    "language": "zh",
+    "instruction": "沉稳清晰的数码科技教程解说，语速利落，吐字准确，关键操作与避坑点自然强调"
+  },
+  "leadInSec": 0.45,
+  "tailOutSec": 1.4,
+  "scenes": [
+    { "id": "intro", "shortTitle": "01 实战导览", "title": "旗舰独显安全上机与防烧全流程" },
+    { "id": "slot_prep", "shortTitle": "02 拆挡板掰扣", "title": "认准第一条主槽：拆挡板 + 掰开尾扣" },
+    { "id": "gpu_insert", "shortTitle": "03 平行入槽", "title": "双手平行下压咔哒锁死 + 双粗牙锁固" },
+    { "id": "pwr_12v_burn", "shortTitle": "04 12V-2x6防烧", "title": "重中之重！零缝隙插到底 + 35mm 留直" },
+    { "id": "gpu_sag_brace", "shortTitle": "05 支架防弯", "title": "大显卡必装支架：顶在外框调至水平" },
+    { "id": "gpu_checklist", "shortTitle": "06 双8Pin避坑", "title": "双 8Pin 严禁一分二单线 + 拆卡先按尾扣" },
+    { "id": "outro", "shortTitle": "07 下集预告", "title": "四步复盘与 EP08 机箱跳线预告" }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "全机最贵、也是最让人期待的主角终于登场！这一集我们把独立显卡稳稳装进机箱，并守住防止烧毁接口和压弯主板的全部红线。",
+      "subtitle": "全机最贵主角登场！3D 拆解独立显卡安全上机，彻底杜绝烧接口与压弯 PCB",
+      "keywords": ["独立显卡安全上机", "杜绝烧接口与压弯"],
+      "pauseAfterMs": 300,
+      "sfx": "chime"
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "全程只需四步：拆对机箱挡板并掰开尾扣、双手平行垂直入槽、12V 2x6 零缝隙插到底，以及给大显卡装上防下垂支架。",
+      "subtitle": "四步走完：拆挡板掰尾扣 · 平行入槽咔哒锁死 · 12V-2x6 零缝隙 · 装防弯支架",
+      "keywords": ["拆挡板掰尾扣", "12V-2x6 零缝隙", "防弯支架"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_03",
+      "scene": "slot_prep",
+      "ttsText": "上卡前先认准位置：显卡必须插在靠近 CPU 的第一条带钢铁装甲的 PCIe 乘 16 主槽，只有它直连处理器才能跑满全部带宽！",
+      "subtitle": "认准主槽：务必插在最上方带「钢铁装甲」的 CPU 直连 PCIe ×16 满速插槽！",
+      "keywords": ["最上方带「钢铁装甲」", "CPU 直连 PCIe ×16"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_04",
+      "scene": "slot_prep",
+      "ttsText": "对齐第一条主槽，拆掉机箱后方对应的两条或三条 PCIe 挡板，然后一定把主槽右端的锁止尾扣向外掰开，别忘了拔掉显卡金手指上的橡胶保护套！",
+      "subtitle": "上卡三查：拆下对应 2~3 条机箱挡板 · 向外掰开 PCIe 尾扣 · 拔掉金手指保护套！",
+      "keywords": ["拆下对应 2~3 条挡板", "向外掰开 PCIe 尾扣", "拔掉金手指保护套"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_05",
+      "scene": "gpu_insert",
+      "ttsText": "双手托稳显卡两侧，保持绝对水平，让尾部的金属挡片舌头顺着主板与机箱后壁之间的缝隙滑下，把金手指对准插槽垂直均匀按压进去。",
+      "subtitle": "正确手势：双手保持绝对水平垂直下压，切勿斜着硬插损伤金手指与主槽！",
+      "keywords": ["保持绝对水平垂直下压", "切勿斜着硬插"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_06",
+      "scene": "gpu_insert",
+      "ttsText": "压到底瞬间会听到清脆的咔哒一声，右端尾扣自动弹回扣死！接着马上用两颗 6-32 粗牙螺丝把左侧金属挡板锁紧在机箱上，绝不能只靠插槽硬扛显卡重量！",
+      "subtitle": "听到尾扣自动回弹「咔哒」锁死后，立即拧紧左侧 2 颗 6-32 粗牙螺丝承重！",
+      "keywords": ["尾扣自动回弹「咔哒」", "2 颗 6-32 粗牙螺丝"],
+      "pauseAfterMs": 550,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_07",
+      "scene": "pwr_12v_burn",
+      "ttsText": "接下来是全集最关键的防烧红线：插 12V 2x6 显卡供电头！只要有一两毫米没插到底、还能看见前端防呆黄色色环，大电流下接触电阻飙升就会直接融化烧毁接口！",
+      "subtitle": "防烧铁律 ①：12V-2x6 必须死死插到底！露出哪怕 1mm 缝隙或黄环都会高温融毁！",
+      "keywords": [{ "word": "必须死死插到底", "danger": true }, { "word": "高温融毁", "danger": true }],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_08",
+      "scene": "pwr_12v_burn",
+      "ttsText": "正确标准是垂直用力推到彻底零缝隙、完全看不见黄色色环、且上方卡扣紧锁；同时在插头根部预留至少 35 毫米笔直段再温柔拐弯，千万别被侧板玻璃硬折成直角！",
+      "subtitle": "防烧铁律 ②：推至「零缝隙 + 零露黄 + 卡扣归位」，根部留直 ≥35mm 再平缓弯曲！",
+      "keywords": ["零缝隙 + 零露黄", "根部留直 ≥35mm"],
+      "pauseAfterMs": 550,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_09",
+      "scene": "gpu_sag_brace",
+      "ttsText": "如今三风扇旗舰显卡动辄两公斤重，全靠左侧挡板和主板插槽悬空吊着，用久了右侧明显下垂，轻则黑屏掉驱动，重则直接撕裂显卡核心底部焊点！",
+      "subtitle": "隐形杀手：重型三风扇显卡长期悬空下垂，易导致 PCB 弯曲变形与核心脱焊黑屏！",
+      "keywords": [{ "word": "长期悬空下垂", "danger": true }, { "word": "核心脱焊黑屏", "danger": true }],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_10",
+      "scene": "gpu_sag_brace",
+      "ttsText": "把显卡附赠的伸缩支撑柱放在电源仓顶面，精准顶在显卡最右下角实心金属外框处，轻轻旋升到显卡刚好完全水平即可，切记别顶到高速旋转的风扇叶片！",
+      "subtitle": "装防弯支架：支撑柱精准顶住显卡右下角「实心外框」调至水平，严禁碰触扇叶！",
+      "keywords": ["显卡右下角「实心外框」", "调至水平", { "word": "严禁碰触扇叶", "danger": true }],
+      "pauseAfterMs": 550,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_11",
+      "scene": "gpu_checklist",
+      "ttsText": "如果你的显卡采用传统双 8Pin 或三 8Pin 供电，牢记这条避坑法则：千万别图省事只拉一根带「一分二」辫子头的线去插满两个口，高负载下极易供电不足黑屏甚至发烫！",
+      "subtitle": "传统双 8Pin 避坑：严禁用单根「一分二」辫子线硬带高功耗显卡，易过载黑屏！",
+      "keywords": [{ "word": "严禁用单根「一分二」", "danger": true }, "易过载黑屏"],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_12",
+      "scene": "gpu_checklist",
+      "ttsText": "正确做法是从电源两个独立 PCIe 接口各拉一根独立 6加2 Pin 线平均分摊电流；另外日后要拆显卡时，务必先按下槽尾锁止卡扣再轻拔，严禁暴力硬拽！",
+      "subtitle": "正确接法：从电源拉出「两根独立 PCIe 线」分担电流；拆卡前务必先按尾扣！",
+      "keywords": ["两根独立 PCIe 线", "拆卡前务必先按尾扣"],
+      "pauseAfterMs": 550,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_13",
+      "scene": "outro",
+      "ttsText": "显卡安全稳固上机大功告成！记住插第一条装甲槽、咔哒锁尾扣、12V 2x6 零缝隙留直、装外框防弯支架。下一集搞定新手最头疼的机箱前置跳线与背线整理，收藏合集继续跟进！",
+      "subtitle": "下集 EP08 实战：机箱 F_PANEL 跳线图解 + USB 3.0 防弯针与背线理线！",
+      "keywords": ["EP08", "F_PANEL 跳线图解", "USB 3.0 防弯针"],
+      "pauseAfterMs": 900,
+      "sfx": "chime"
+    }
+  ]
+}

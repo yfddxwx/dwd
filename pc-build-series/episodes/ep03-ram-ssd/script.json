@@ -1,0 +1,161 @@
+{
+  "episodeId": "ep03-ram-ssd",
+  "episodeCode": "EP03",
+  "seriesName": "零基础装机必修课",
+  "title": "内存与 M.2 固态安装实战：A2/B2 双通道与散热装甲撕膜",
+  "tts": {
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice": "xunanchuan_v3.1",
+    "rate": 1.05,
+    "language": "zh",
+    "instruction": "沉稳清晰的数码科技教程解说，语速利落，吐字准确，关键操作与避坑点自然强调"
+  },
+  "leadInSec": 0.45,
+  "tailOutSec": 1.4,
+  "scenes": [
+    { "id": "intro", "shortTitle": "01 实战导览", "title": "内存与 M.2 固态一步装到位" },
+    { "id": "ram_slots", "shortTitle": "02 选2和4槽", "title": "双通道优先插 A2 / B2 原理" },
+    { "id": "ram_install", "shortTitle": "03 内存咔哒锁", "title": "对准防呆口垂直按出咔哒声" },
+    { "id": "m2_armor", "shortTitle": "04 选槽拆甲", "title": "锁定 CPU 直连第一条 M.2 槽" },
+    { "id": "m2_install", "shortTitle": "05 30度斜插", "title": "M.2 2280 三十度斜插压平锁定" },
+    { "id": "thermal_film", "shortTitle": "06 撕蓝膜装甲", "title": "散热装甲导热垫蓝膜必须撕！" },
+    { "id": "outro", "shortTitle": "07 下集预告", "title": "四步复盘与 EP04 散热预告" }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "CPU 稳稳落座之后，趁主板还平放在纸盒上，顺手把内存和 M 点 2 固态装好，空间宽敞最省心。",
+      "subtitle": "装完 CPU 趁主板还在纸盒上，顺手装好 DDR5 内存与 M.2 固态最顺手！",
+      "keywords": ["DDR5 内存", "M.2 固态"],
+      "pauseAfterMs": 300,
+      "sfx": "chime"
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "这一集用 3D 联动微距，带你吃透双通道二四槽选位、内存按压手感、固态三十度斜插和导热蓝膜避坑。",
+      "subtitle": "3D 微距吃透：A2/B2 双通道、内存按出咔哒声、M.2 30°斜插与撕导热蓝膜",
+      "keywords": ["A2/B2 双通道", "30°斜插", "撕导热蓝膜"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_03",
+      "scene": "ram_slots",
+      "ttsText": "先看主板右侧的四条内存插槽，从靠近 CPU 的一侧往外数，依次是一二三四槽，也就是 A1、A2、B1、B2。",
+      "subtitle": "从靠近 CPU 一侧向外数 1-2-3-4 槽（A1 / A2 / B1 / B2），先认清编号",
+      "keywords": ["靠近 CPU 一侧", "A1 / A2 / B1 / B2"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_04",
+      "scene": "ram_slots",
+      "ttsText": "两根内存一定要优先插第二和第四槽，因为主流主板采用菊花链布线，插末端能避免信号反射，高频超频最稳。",
+      "subtitle": "双内存必插第 2、4 槽（A2 / B2）：末端消减信号反射，XMP/EXPO 更稳！",
+      "keywords": ["第 2、4 槽", "A2 / B2", "XMP/EXPO"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_05",
+      "scene": "ram_slots",
+      "ttsText": "插之前先检查二四槽两端的白色小卡扣，把能活动的一侧或两侧卡扣向外掰开，做好准备。",
+      "subtitle": "安装前：先将第 2、4 槽两端（或活动端）内存锁止卡扣向外掰开",
+      "keywords": ["内存锁止卡扣", "向外掰开"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_06",
+      "scene": "ram_install",
+      "ttsText": "拿起 DDR5 内存条，把底部金手指偏心位置的防呆缺口，精准对准插槽内部凸起的隔断。",
+      "subtitle": "对准防呆：DDR5 底部金手指偏心缺口，严格对齐插槽内部凸起隔断",
+      "keywords": ["金手指偏心缺口", "严格对齐"],
+      "pauseAfterMs": 280,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_07",
+      "scene": "ram_install",
+      "ttsText": "两手大拇指压住内存条两端，垂直均匀用力往下按，别怕使劲，一直按到听见清脆的咔哒两声！",
+      "subtitle": "双手大拇指压住内存两端垂直下按，果断按到底直至听见清脆「咔哒」声！",
+      "keywords": ["垂直下按", "清脆「咔哒」声"],
+      "pauseAfterMs": 300,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_08",
+      "scene": "ram_install",
+      "ttsText": "确认两端卡扣都自动回弹扣紧、金手指完全不可见，如果插得太轻没到底，开机就会直接卡内存黄灯。",
+      "subtitle": "避坑确认：卡扣完全回弹、金手指不外露！没插到底开机必亮 DRAM 报错灯",
+      "keywords": ["卡扣完全回弹", { "word": "DRAM 报错灯", "danger": true }],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_09",
+      "scene": "m2_armor",
+      "ttsText": "接着安装 M 点 2 固态硬盘。系统盘永远优先装在离 CPU 最近的第一条 M 点 2 插槽，走 CPU 直连通道速度最快。",
+      "subtitle": "选槽铁律：系统盘必装离 CPU 最近的第 1 条 M.2_1 槽（CPU 直连最高速）",
+      "keywords": ["离 CPU 最近", "M.2_1 槽", "CPU 直连"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_10",
+      "scene": "m2_armor",
+      "ttsText": "用 PH1 小螺丝刀拧下金属散热装甲两端的螺丝，平直取下装甲，同时确认尾部 2280 孔位的黄铜螺柱已经装好。",
+      "subtitle": "PH1 小螺丝刀拆下金属散热装甲，确认尾部 2280 孔位黄铜螺柱就位",
+      "keywords": ["PH1 小螺丝刀", "2280 孔位黄铜螺柱"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_11",
+      "scene": "m2_install",
+      "ttsText": "把固态硬盘金手指一端斜着向上翘起约三十度，顺着防呆缺口轻轻插进接口座，切忌平着硬往里捅。",
+      "subtitle": "标准手法：金手指端以约 30° 倾角顺滑斜插进 M-Key 接口，切忌平捅！",
+      "keywords": ["30° 倾角", "顺滑斜插", { "word": "切忌平捅", "danger": true }],
+      "pauseAfterMs": 280,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_12",
+      "scene": "m2_install",
+      "ttsText": "插到底后固态会自然翘起，此时轻轻把尾部压平贴在螺柱上，旋紧免工具快拆卡扣或拧上细螺丝即可固定。",
+      "subtitle": "插到底后轻压尾部贴平 2280 螺柱，拨转免工具快拆卡扣或拧紧细螺丝！",
+      "keywords": ["轻压尾部贴平", "免工具快拆卡扣"],
+      "pauseAfterMs": 550,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_13",
+      "scene": "thermal_film",
+      "ttsText": "装回金属散热装甲前，千万注意这个超级高频的翻车点！翻开装甲背面，把导热硅胶垫上的蓝色透明保护膜彻底撕掉！",
+      "subtitle": "超级避坑：装回 M.2 散热装甲前，必须翻面撕掉导热垫上的蓝色保护膜！",
+      "keywords": ["蓝色保护膜", { "word": "必须翻面撕掉", "danger": true }],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_14",
+      "scene": "thermal_film",
+      "ttsText": "如果不撕蓝膜，热量会被塑料彻底捂死，固态读写降速掉盘；撕净后再平扣回装甲拧紧螺丝，散热才真正生效。",
+      "subtitle": "忘撕蓝膜会导致固态闷热降速掉盘；撕净蓝膜扣紧装甲，散热立降 20°C+",
+      "keywords": [{ "word": "闷热降速掉盘", "danger": true }, "散热立降 20°C+"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_15",
+      "scene": "outro",
+      "ttsText": "内存和固态全部完美搞定！记住二四槽按出咔哒声、固态三十度斜插、装甲撕蓝膜。下一集我们装散热器并演示五点涂硅脂，记得收藏合集！",
+      "subtitle": "下集 EP04 实战：双塔散热器 & 五点涂硅脂 · 底座撕膜与风道朝向，收藏跟进！",
+      "keywords": ["EP04", "散热器", "五点涂硅脂"],
+      "pauseAfterMs": 900,
+      "sfx": "chime"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "episodeId": "ep02-cpu-mobo",
+  "episodeCode": "EP02",
+  "seriesName": "零基础装机必修课",
+  "title": "CPU 与主板安装实战：LGA 针脚防歪指南与压杆手感解析",
+  "tts": {
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice": "xunanchuan_v3.1",
+    "rate": 1.05,
+    "language": "zh",
+    "instruction": "沉稳清晰的数码科技教程解说，语速利落，吐字准确，重点操作与避坑处自然强调"
+  },
+  "leadInSec": 0.45,
+  "tailOutSec": 1.4,
+  "scenes": [
+    { "id": "intro", "shortTitle": "01 实战导览", "title": "CPU 安装四步标准法" },
+    { "id": "unlock_lever", "shortTitle": "02 抬杆开盖", "title": "解锁 LGA 压杆与黑盖铁律" },
+    { "id": "pin_safety", "shortTitle": "03 针脚红线", "title": "LGA 精密针脚防歪规范" },
+    { "id": "align_drop", "shortTitle": "04 对角轻放", "title": "金三角与两侧防呆槽对位" },
+    { "id": "lock_pop", "shortTitle": "05 压杆弹盖", "title": "合盖压杆手感与黑盖自动弹飞" },
+    { "id": "sanity_check", "shortTitle": "06 核验保修", "title": "安装自查三项与黑盖保存" },
+    { "id": "outro", "shortTitle": "07 下集预告", "title": "四步口诀与 EP03 预告" }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "装机最让人手抖的一步，莫过于把几千块的 CPU 装进主板插槽，生怕一不小心压歪针脚。",
+      "subtitle": "装机最让人手抖的一步：装 CPU！其实只要掌握四步法，全程零失误",
+      "keywords": ["装 CPU", "四步法"],
+      "pauseAfterMs": 300,
+      "sfx": "chime"
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "先把主板平放在原装干燥纸盒上，这一集用 3D 微距带你走完抬杆、对角、轻放、压杆四步标准流程。",
+      "subtitle": "主板平放原装纸盒，3D 微距拆解「抬杆 → 对角 → 轻放 → 压杆」四步流程",
+      "keywords": ["原装纸盒", "抬杆 → 对角 → 轻放 → 压杆"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_03",
+      "scene": "unlock_lever",
+      "ttsText": "如今主流的英特尔和 AMD AM5 平台都采用 LGA 架构，精密针脚全在主板上，CPU 背面是平整触点。",
+      "subtitle": "主流 Intel 与 AMD AM5 均为 LGA 架构：精密针脚在主板上，CPU 背面为平触点",
+      "keywords": ["Intel", "AMD AM5", "LGA 架构"],
+      "pauseAfterMs": 320,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_04",
+      "scene": "unlock_lever",
+      "ttsText": "解锁插槽分三步：把右侧金属压杆先轻轻下压，再向外侧拨出锁钩，然后向上抬起压杆，掀开金属压盖。",
+      "subtitle": "解锁压杆三动作：先下压 → 向外拨出锁钩 → 向上抬起并掀开金属压盖",
+      "keywords": ["先下压", "向外拨出", "掀开金属压盖"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_05",
+      "scene": "unlock_lever",
+      "ttsText": "注意！压盖上面这块黑色塑料保护盖先千万别用手硬掰，留着它，等会锁压杆时它会自动弹飞！",
+      "subtitle": "铁律：压盖上的黑色塑料保护盖先别手掰！稍后压杆锁紧时它会自动弹飞",
+      "keywords": ["黑色塑料保护盖", { "word": "先别手掰", "danger": true }, "自动弹飞"],
+      "pauseAfterMs": 550,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_06",
+      "scene": "pin_safety",
+      "ttsText": "掀开压盖后，中间这片闪着金光的区域就是上千根斜向弹性针脚，严禁用手指触碰，更不能拿纸巾去擦灰。",
+      "subtitle": "绝对红线：上千根斜向弹性 LGA 针脚，严禁手指触碰、严禁纸巾擦拭！",
+      "keywords": ["LGA 针脚", { "word": "严禁手指触碰", "danger": true }, { "word": "严禁纸巾擦拭", "danger": true }],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_07",
+      "scene": "pin_safety",
+      "ttsText": "拿取 CPU 时，用大拇指和食指稳稳捏住绿色基板的左右边缘，切忌把螺丝刀或杂物悬停在插槽正上方。",
+      "subtitle": "标准手势：只捏住 CPU 绿色基板左右两侧边缘，插槽正上方绝不悬停工具",
+      "keywords": ["只捏住", "绿色基板左右两侧边缘"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_08",
+      "scene": "align_drop",
+      "ttsText": "接下来看准两个防呆基准：第一，把 CPU 左下角的金色小三角，严格对准插座左下角的三角标识。",
+      "subtitle": "防呆基准 ①：CPU 左下角「金色三角标」严格对齐主板插座同侧三角标",
+      "keywords": ["金色三角标", "严格对齐"],
+      "pauseAfterMs": 280,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_09",
+      "scene": "align_drop",
+      "ttsText": "第二，核对 CPU 基板两侧的半圆防呆凹槽，与插座边缘的两处凸起定位柱一一吻合。",
+      "subtitle": "防呆基准 ②：CPU 两侧半圆防呆凹槽，与插座两侧凸起定位柱精准咬合",
+      "keywords": ["两侧半圆防呆凹槽", "凸起定位柱"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_10",
+      "scene": "align_drop",
+      "ttsText": "保持水平垂直轻放进插槽，千万别用力往下按！落座后轻轻左右微晃半毫米，完全晃不动就说明严丝合缝了。",
+      "subtitle": "动作要领：保持水平垂直轻放，严禁按压！轻晃半毫米卡死不移位即到位",
+      "keywords": ["保持水平垂直轻放", { "word": "严禁按压", "danger": true }],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_11",
+      "scene": "lock_pop",
+      "ttsText": "确认平贴后，把带黑盖的金属压盖平稳扣回，接着把金属压杆向下按压，并向内卡回锁钩下方。",
+      "subtitle": "合上金属压盖，顺势将右侧不锈钢压杆向下按压并向内卡入锁钩下方",
+      "keywords": ["合上金属压盖", "卡入锁钩下方"],
+      "pauseAfterMs": 280,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_12",
+      "scene": "lock_pop",
+      "ttsText": "按下时你会感到非常明显的硬阻尼，甚至听到轻微的咯吱声，别慌！只要刚才对准了三角标，这是完全正常的。",
+      "subtitle": "手感解析：按下时阻力较大、带轻微「咯吱声」完全正常！对准即可放心下压",
+      "keywords": ["阻力较大", "咯吱声", "完全正常"],
+      "pauseAfterMs": 300,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_13",
+      "scene": "lock_pop",
+      "ttsText": "压杆锁紧的瞬间，顶部的黑色塑料保护盖会自动啪嗒一声弹起脱落，说明 CPU 已经完美锁定！",
+      "subtitle": "压杆彻底锁紧瞬间，黑色保护盖自动「啪嗒」弹飞脱落，CPU 安装大功告成！",
+      "keywords": ["黑色保护盖", "自动「啪嗒」弹飞"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_14",
+      "scene": "sanity_check",
+      "ttsText": "收尾花五秒做好三项自查：CPU 顶盖四周水平无翘角、压杆牢牢扣在钩下不回弹，以及把弹出的黑盖装回主板盒！",
+      "subtitle": "三项自查：① 顶盖水平无翘角  ② 压杆彻底入钩  ③ 黑盖放回主板盒保管",
+      "keywords": ["顶盖水平", "压杆彻底入钩", "黑盖放回主板盒"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_15",
+      "scene": "sanity_check",
+      "ttsText": "千万别随手把这块黑盖扔进垃圾桶，主板以后寄回售后保修，如果没装这块针脚保护盖，厂家会直接拒保！",
+      "subtitle": "保修铁律：这块黑盖千万别扔！主板返修若缺少原厂保护盖，官方可能拒保！",
+      "keywords": ["千万别扔", { "word": "官方可能拒保", "danger": true }],
+      "pauseAfterMs": 550,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_16",
+      "scene": "outro",
+      "ttsText": "恭喜攻克装机最紧张的一关！记住抬杆开盖、捏边对角、轻放落位、压杆弹盖。下一集我们实战安装 DDR5 内存和 M 点 2 固态，点个收藏马上跟进！",
+      "subtitle": "下集 EP03 实战：DDR5 双通道内存 & M.2 固态安装 · 收藏合集继续一步步点亮！",
+      "keywords": ["EP03", "DDR5 双通道内存", "M.2 固态安装"],
+      "pauseAfterMs": 900,
+      "sfx": "chime"
+    }
+  ]
+}

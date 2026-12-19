@@ -1,0 +1,143 @@
+{
+  "episodeId": "ep06-psu-cables",
+  "episodeCode": "EP06",
+  "seriesName": "零基础装机必修课",
+  "title": "全模组电源与模组线实战：CPU 4+4Pin 与 PCIe 6+2Pin 绝不混插",
+  "tts": {
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice": "xunanchuan_v3.1",
+    "rate": 1.05,
+    "language": "zh",
+    "instruction": "沉稳清晰的数码科技教程解说，语速利落，吐字准确，关键操作与避坑点自然强调"
+  },
+  "leadInSec": 0.45,
+  "tailOutSec": 1.4,
+  "scenes": [
+    { "id": "intro", "shortTitle": "01 实战导览", "title": "全模组电源安装与走线全流程" },
+    { "id": "oem_cable_rule", "shortTitle": "02 严禁混线", "title": "致命铁律：模组线绝不跨品牌混用" },
+    { "id": "plug_compare", "shortTitle": "03 认清接口", "title": "CPU 4+4Pin 与 PCIe 6+2Pin 防呆对比" },
+    { "id": "preplug_psu", "shortTitle": "04 机箱外预插", "title": "先在桌面上插齐必需线再装电源" },
+    { "id": "fan_orient", "shortTitle": "05 风扇朝向", "title": "电源风扇朝下独立进风与粗牙锁紧" },
+    { "id": "back_routing", "shortTitle": "06 背线预穿", "title": "黄金顺序：先穿 CPU、24Pin 与显卡线" },
+    { "id": "outro", "shortTitle": "07 下集预告", "title": "四步复盘与 EP07 显卡安装预告" }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "主板已经稳稳锁进机箱，这一集我们请出整台主机的能量心脏——全模组电源，并把全套核心供电线一步理顺。",
+      "subtitle": "主板稳固入箱！现在安装主机能量心脏「全模组电源」，理顺全部核心供电线",
+      "keywords": ["全模组电源", "核心供电线"],
+      "pauseAfterMs": 300,
+      "sfx": "chime"
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "用 3D 拆解带你一次掌握四大铁律：绝不跨品牌混用模组线、分清 CPU 与显卡 8Pin、机箱外预插线材，以及风扇朝下进风和背线预穿。",
+      "subtitle": "3D 全拆解：原装模组线铁律 · 4+4 vs 6+2 防呆 · 机箱外预插 · 风扇朝下与背线预穿",
+      "keywords": ["原装模组线铁律", "4+4 vs 6+2 防呆", "风扇朝下"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_03",
+      "scene": "oem_cable_rule",
+      "ttsText": "拆开电源前先立下装机界最严厉的铁律：全模组供电线，严禁跨品牌、甚至严禁跨系列混用！只允许用本台电源包装盒里自带的原装线。",
+      "subtitle": "装机界最严铁律：全模组线严禁跨品牌或跨系列混用，只能使用本电源原装线！",
+      "keywords": [{ "word": "严禁跨品牌或跨系列混用", "danger": true }, "本电源原装线"],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_04",
+      "scene": "oem_cable_rule",
+      "ttsText": "因为虽然插主板显卡那一头是行业统一标准，但插进电源背板那一头的针脚定义各家完全不同，混插会直接把十二伏正极接到负极，通电瞬间烧毁硬盘和主板！",
+      "subtitle": "致命原理：电源端模组口无统一针脚标准，混线会导致 +12V 与地线直连短路烧毁！",
+      "keywords": ["电源端模组口无统一标准", { "word": "+12V 与地线直连短路烧毁", "danger": true }],
+      "pauseAfterMs": 550,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_05",
+      "scene": "plug_compare",
+      "ttsText": "接着把桌上的模组线摊开分类，新手最容易搞混这两根长得很像的 8Pin 线：看插头怎么拆分，就能一秒钟分得清清楚楚！",
+      "subtitle": "新手最高频翻车点：两根 8Pin 线长得极像，看插头拆分方式即可 1 秒准确区分！",
+      "keywords": ["两根 8Pin 线", "看插头拆分方式"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_06",
+      "scene": "plug_compare",
+      "ttsText": "从正中间对半拆成 4加4 Pin、印着 CPU 字样的是主板处理器供电；拆成 6加2 Pin、印着 PCIe 的是显卡供电，另外新型 ATX 3.1 电源还会配一根 12V 2x6 原生显卡线，千万别硬怼混插！",
+      "subtitle": "CPU 供电 = 4+4Pin（对半拆）；显卡供电 = 6+2Pin 或原生 12V-2x6，严禁硬插混用！",
+      "keywords": ["CPU 供电 = 4+4Pin", "显卡供电 = 6+2Pin", { "word": "严禁硬插混用", "danger": true }],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_07",
+      "scene": "preplug_psu",
+      "ttsText": "老手最省力的装机秘诀：千万别先把空电源塞进机箱再摸黑插线！直接在宽敞桌面上，把本机用得到的 3 根核心模组线一次性插齐。",
+      "subtitle": "老手秘诀：先在机箱外桌面上插齐必需模组线，千万别塞进狭小电源仓再摸黑盲插！",
+      "keywords": ["机箱外桌面上插齐", "避免狭小电源仓盲插"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_08",
+      "scene": "preplug_psu",
+      "ttsText": "把最粗的 24Pin 主板线、CPU 8Pin 线和显卡供电线对准电源背板字样按出咔哒锁定声；没装机械硬盘的话，SATA 线根本不用插，少塞一堆废线背舱瞬间清爽！",
+      "subtitle": "按需插齐 24Pin + CPU + 显卡线并确认卡扣锁紧，用不到的 SATA 线留盒内不插！",
+      "keywords": ["24Pin + CPU + 显卡线", "用不到的 SATA 线不插"],
+      "pauseAfterMs": 550,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_09",
+      "scene": "fan_orient",
+      "ttsText": "现在把插好线的电源推入机箱底部电源仓，注意朝向：只要机箱底部有蜂窝进风网和垫高支脚，电源风扇就应该朝下安装！",
+      "subtitle": "电源入仓朝向：机箱底部有进风防尘网与高支脚时，电源风扇一律「朝下安装」！",
+      "keywords": ["进风防尘网", "风扇一律「朝下安装」"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_10",
+      "scene": "fan_orient",
+      "ttsText": "风扇朝下可以让电源直接从机箱外吸入冷空气再从尾部排出，形成完全独立风道不和显卡抢风；最后在机箱后方拧紧四颗粗牙六角螺丝固定即可。",
+      "subtitle": "底部吸冷风 → 尾部直排形成独立风道，最后用 4 颗 6-32 粗牙六角螺丝后部锁紧！",
+      "keywords": ["形成独立风道", "4 颗 6-32 粗牙六角螺丝"],
+      "pauseAfterMs": 550,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_11",
+      "scene": "back_routing",
+      "ttsText": "装显卡前务必走完背线预穿！先把 CPU 4加4 Pin 从背板穿到主板最左上角过线孔并插紧，等后面装了顶部风扇或冷排，那个角落手根本伸不进去！",
+      "subtitle": "黄金顺序 ①：先从背板穿出 CPU 4+4Pin 插紧主板左上角，防装顶扇/冷排后手伸不进！",
+      "keywords": ["CPU 4+4Pin", "主板左上角过线孔"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_12",
+      "scene": "back_routing",
+      "ttsText": "再把最粗的 24Pin 穿过主板右侧橡胶孔插到底听见卡扣扣紧，最后把显卡供电线从电源仓顶过线孔先穿出来在下方整齐待命，插头零拉扯！",
+      "subtitle": "黄金顺序 ②③：24Pin 穿右侧孔卡死 → 显卡供电线提前从电源仓顶孔穿出整齐待命！",
+      "keywords": ["24Pin 穿右侧孔卡死", "显卡供电线提前穿出"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_13",
+      "scene": "outro",
+      "ttsText": "全模组电源与三大供电主干大功告成！记住不混模组线、分清 4加4 和 6加2、机箱外预插风扇朝下。下一集我们把主角显卡安全插槽并防止供电头烧毁，记得收藏合集！",
+      "subtitle": "下集 EP07 实战：独立显卡安装与 12V-2x6 防烧指南 · 收藏合集继续跟进！",
+      "keywords": ["EP07", "独立显卡安装", "12V-2x6 防烧"],
+      "pauseAfterMs": 900,
+      "sfx": "chime"
+    }
+  ]
+}

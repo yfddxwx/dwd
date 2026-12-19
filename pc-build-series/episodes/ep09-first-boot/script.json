@@ -1,0 +1,143 @@
+{
+  "episodeId": "ep09-first-boot",
+  "episodeCode": "EP09",
+  "seriesName": "零基础装机必修课",
+  "title": "首次通电排障实战：电源开关、显示器接线与 Debug 四色自检灯速查",
+  "tts": {
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice": "xunanchuan_v3.1",
+    "rate": 1.05,
+    "language": "zh",
+    "instruction": "沉稳清晰的数码科技教程解说，语速利落，吐字准确，关键操作与避坑点自然强调"
+  },
+  "leadInSec": 0.45,
+  "tailOutSec": 1.4,
+  "scenes": [
+    { "id": "intro", "shortTitle": "01 实战导览", "title": "最激动人心时刻：首次通电与秒排障" },
+    { "id": "psu_switch", "shortTitle": "02 电源总开关", "title": "按开机键没反应？先查电源 I/O 开关" },
+    { "id": "display_port", "shortTitle": "03 线插显卡", "title": "风扇转却黑屏？显示器务必插显卡口" },
+    { "id": "ddr5_training", "shortTitle": "04 内存自检", "title": "DDR5 首次黑屏 1~3 分钟别强行断电" },
+    { "id": "debug_cpu_dram", "shortTitle": "05 CPU与DRAM灯", "title": "Debug 四灯速查 ①：CPU 红灯与 DRAM 黄灯" },
+    { "id": "debug_vga_boot", "shortTitle": "06 VGA与BOOT灯", "title": "Debug 四灯速查 ②：VGA 白灯与 BOOT 绿灯" },
+    { "id": "outro", "shortTitle": "07 大结局预告", "title": "恭喜一次点亮 & EP10 BIOS 与装系统预告" }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "终于迎来整套教程最让人心跳加速的瞬间——给亲手装好的新主机第一次通电按下开机键！",
+      "subtitle": "最激动人心的时刻！给亲手装好的全新主机首次通电，见证一次点亮！",
+      "keywords": ["首次通电", "一次点亮"],
+      "pauseAfterMs": 300,
+      "sfx": "chime"
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "如果第一次开机黑屏或者没反应，千万别慌！这集带你按电源开关、显示器插口、DDR5 内存自检，以及主板 Debug 四色灯的顺序，两分钟精准排障。",
+      "subtitle": "两分钟秒排障：电源 I/O 总开关 · 显示器必插显卡 · DDR5 自检等待 · Debug 四灯速查",
+      "keywords": ["电源 I/O 总开关", "显示器必插显卡", "Debug 四灯速查"],
+      "pauseAfterMs": 550,
+      "sfx": "whoosh"
+    },
+    {
+      "id": "vo_03",
+      "scene": "psu_switch",
+      "ttsText": "按下机箱开机键却纹丝不动、风扇不转灯也不亮？别急着怀疑硬件坏了，百分之九十的新手只是忘了把电源尾部那个翘板总开关从圆圈 O 拨到竖杠 I！",
+      "subtitle": "开机全无反应？90% 只是忘了把电源尾部「I / O」总开关从 O 拨到 I 通电档！",
+      "keywords": ["90% 忘了拨开关", "从 O 拨到 I 通电档"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_04",
+      "scene": "psu_switch",
+      "ttsText": "顺手检查三孔电源线有没有用力插到底、插排开关开没开；若还是没反应，对照上集核对右下角 POWER SW 开机跳线，必要时用螺丝刀轻碰这两根针即可测试开机！",
+      "subtitle": "复查 AC 线插牢与插排通电；若仍无反应，核对 F_PANEL「POWER SW」跳线！",
+      "keywords": ["AC 线插牢", "POWER SW 跳线"],
+      "pauseAfterMs": 550,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_05",
+      "scene": "display_port",
+      "ttsText": "如果风扇欢快转起来了、灯光也亮了，显示器却提示无信号黑屏，立刻绕到机箱背面检查：你的显示器 DP 线或 HDMI 线是不是插到上方主板接口里去了？",
+      "subtitle": "风扇转却黑屏无信号？头号乌龙：把显示器视频线插到了上方主板核显接口！",
+      "keywords": [{ "word": "头号乌龙：插主板核显口", "danger": true }, "黑屏无信号"],
+      "pauseAfterMs": 300,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_06",
+      "scene": "display_port",
+      "ttsText": "装了独立显卡的电脑，显示器视频线必须插在机箱中下方横排的独立显卡输出口上！尤其带 F 后缀的无核显处理器，插主板口永远黑屏，换到显卡口瞬间出画面！",
+      "subtitle": "铁律：显示器 DP / HDMI 线务必插在下方横排「独立显卡输出口」，绝不插主板口！",
+      "keywords": ["独立显卡输出口", { "word": "绝不插主板口", "danger": true }],
+      "pauseAfterMs": 550,
+      "sfx": "pop"
+    },
+    {
+      "id": "vo_07",
+      "scene": "ddr5_training",
+      "ttsText": "还有一种假故障经常吓坏 DDR5 新平台玩家：第一次开机风扇转、主板黄灯亮着，屏幕却黑着一两分钟不动——千万别立刻长按强行断电！",
+      "subtitle": "DDR5 新机常见现象：首次开机黑屏且黄灯亮 1~3 分钟，切勿慌张强行断电！",
+      "keywords": ["首次开机黑屏 1~3 分钟", { "word": "切勿慌张强行断电", "danger": true }],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_08",
+      "scene": "ddr5_training",
+      "ttsText": "这是因为 AM5 和新一代酷睿平台首次冷启动要做全套 DDR5 内存自检训练，耐心喝口水等一到三分钟，它会自动重启一次，紧接着主板 Logo 就会稳稳跳上屏幕！",
+      "subtitle": "这是 DDR5 内存首次自检训练，耐心等待 1~3 分钟自动重启后即可顺利进入 BIOS！",
+      "keywords": ["DDR5 内存自检训练", "耐心等待 1~3 分钟"],
+      "pauseAfterMs": 550,
+      "sfx": "chime"
+    },
+    {
+      "id": "vo_09",
+      "scene": "debug_cpu_dram",
+      "ttsText": "如果等了超过三分钟仍卡住不亮，快看主板右上角 24Pin 旁边的 EZ Debug 四颗自检灯！哪颗灯常亮不灭，故障就在哪个部件，一秒锁定真凶！",
+      "subtitle": "超过 3 分钟仍黑屏？直看主板右上角「EZ Debug 四色自检灯」，亮哪颗就查哪件！",
+      "keywords": ["主板右上角 EZ Debug", "亮哪颗就查哪件"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_10",
+      "scene": "debug_cpu_dram",
+      "ttsText": "第一颗 CPU 红灯常亮，优先检查左上角 CPU 8Pin 供电线是不是漏插了；第二颗 DRAM 黄灯超过三分钟不灭，九成是内存两端没按出咔哒声，断电拔下重插或先插单根 A2 槽开机！",
+      "subtitle": "CPU 红灯 = 查左上 8Pin 供电与散热扣具；DRAM 黄灯 = 断电重插内存至两头咔哒！",
+      "keywords": ["CPU 红灯 = 查左上 8Pin", "DRAM 黄灯 = 重插内存咔哒"],
+      "pauseAfterMs": 550,
+      "sfx": "alert"
+    },
+    {
+      "id": "vo_11",
+      "scene": "debug_vga_boot",
+      "ttsText": "第三颗 VGA 白灯常亮，代表卡在显卡检测，依次核对显卡是否插紧主槽、12V 2x6 或 8Pin 供电线是否零缝隙插到底，以及显示器是否打开电源。",
+      "subtitle": "VGA 白灯常亮 = 核对显卡入槽锁死、显卡供电线插到底、显示器通电且线插显卡口！",
+      "keywords": ["VGA 白灯常亮", "核对显卡入槽与供电"],
+      "pauseAfterMs": 300,
+      "sfx": "click"
+    },
+    {
+      "id": "vo_12",
+      "scene": "debug_vga_boot",
+      "ttsText": "如果亮的是最后一颗 BOOT 绿灯，恭喜你！这根本不是故障，代表全机硬件自检百分百通过，只是全新固态硬盘里还没装系统，连按 Delete 键就能直接进入 BIOS！",
+      "subtitle": "BOOT 绿灯常亮 = 恭喜硬件 100% 正常通过！仅因新固态未装系统，按 DEL 进 BIOS！",
+      "keywords": ["BOOT 绿灯 = 硬件 100% 通过", "按 DEL 进 BIOS"],
+      "pauseAfterMs": 550,
+      "sfx": "chime"
+    },
+    {
+      "id": "vo_13",
+      "scene": "outro",
+      "ttsText": "恭喜你的全新主机一次点亮成功！下一集迎来本系列大结局：手把手教你 BIOS 必改三项释放满血性能，并零广告安装纯净原版 Windows 11 系统，收藏合集不见不散！",
+      "subtitle": "大结局 EP10 预告：BIOS 必改三项（XMP/EXPO · ReBAR · 风扇曲线）& 纯净 Win11 安装！",
+      "keywords": ["大结局 EP10", "BIOS 必改三项", "纯净 Win11 安装"],
+      "pauseAfterMs": 900,
+      "sfx": "poweron"
+    }
+  ]
+}

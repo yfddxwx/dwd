@@ -1,0 +1,304 @@
+{
+  "episodeId": "ep10-bios-os",
+  "episodeCode": "EP10",
+  "seriesName": "零基础装机必修课",
+  "title": "BIOS 必改三项与装系统实战：XMP/EXPO、风道曲线与纯净 Win11",
+  "generatedAt": "2026-12-19T14:25:52.434Z",
+  "ttsBackend": "bailian-cli",
+  "ttsModel": "qwen-audio-3.1-tts-flash",
+  "ttsVoice": "xunanchuan_v3.1",
+  "audioStatus": "voiced",
+  "voicedCues": 13,
+  "totalCues": 13,
+  "totalDuration": 194.12,
+  "scenes": [
+    {
+      "id": "intro",
+      "shortTitle": "01 终章导览",
+      "title": "大结局：BIOS 必改三项与满血装系统",
+      "start": 0,
+      "end": 23.085,
+      "cueCount": 2,
+      "firstCueStart": 0.45
+    },
+    {
+      "id": "bios_xmp",
+      "shortTitle": "02 XMP/EXPO",
+      "title": "必改 ①：开启内存 XMP / EXPO 跑满频率",
+      "start": 23.085,
+      "end": 50.476,
+      "cueCount": 2,
+      "firstCueStart": 23.294
+    },
+    {
+      "id": "bios_rebar_fan",
+      "shortTitle": "03 ReBAR调扇",
+      "title": "必改 ②③：开启 ReBAR 与 PWM 静音曲线",
+      "start": 50.476,
+      "end": 79.175,
+      "cueCount": 2,
+      "firstCueStart": 50.685
+    },
+    {
+      "id": "win11_usb",
+      "shortTitle": "04 纯净Win11",
+      "title": "官网 U 盘零广告安装原版 Windows 11",
+      "start": 79.175,
+      "end": 111.047,
+      "cueCount": 2,
+      "firstCueStart": 79.384
+    },
+    {
+      "id": "driver_order",
+      "shortTitle": "05 驱动与高刷",
+      "title": "进桌面黄金驱动顺序 + 开启显示器高刷",
+      "start": 111.047,
+      "end": 143.84,
+      "cueCount": 2,
+      "firstCueStart": 111.256
+    },
+    {
+      "id": "stress_test",
+      "shortTitle": "06 验收合盖",
+      "title": "3 分钟温度频率验收 + 优雅合上侧板",
+      "start": 143.84,
+      "end": 174.872,
+      "cueCount": 2,
+      "firstCueStart": 144.049
+    },
+    {
+      "id": "outro",
+      "shortTitle": "07 全系列完结",
+      "title": "恭喜毕业！10 集零基础装机圆满收官",
+      "start": 174.872,
+      "end": 194.12,
+      "cueCount": 1,
+      "firstCueStart": 175.081
+    }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "欢迎来到《零基础装机必修课》第十集大结局！你的新主机已经一次点亮，今天我们完成最后临门一脚，让整机性能百分百满血起飞！",
+      "subtitle": "第十集大结局！新机已一次点亮，今天完成 BIOS 调优与装系统让整机满血起飞！",
+      "keywords": [
+        "第十集大结局",
+        "满血起飞"
+      ],
+      "sfx": "chime",
+      "audioFile": "vo_01.wav",
+      "hasAudio": true,
+      "start": 0.45,
+      "end": 11.621,
+      "duration": 11.171,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "这一集带你走完 BIOS 必改三项、官网零广告安装纯净 Windows 11、正确的驱动与高刷设置，以及最后的烤机验收与合盖收工！",
+      "subtitle": "终章四步：BIOS 必改三项 · 官网纯净 Win11 · 驱动与高刷新率 · 烤机验收合盖",
+      "keywords": [
+        "BIOS 必改三项",
+        "官网纯净 Win11",
+        "高刷新率"
+      ],
+      "sfx": "whoosh",
+      "audioFile": "vo_02.wav",
+      "hasAudio": true,
+      "start": 11.921,
+      "end": 22.744,
+      "duration": 10.823,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_03",
+      "scene": "bios_xmp",
+      "ttsText": "开机连按 Delete 键进入主板 BIOS 后，第一件必做的事就是打开内存超频档！高价买来的 6000 兆赫 DDR5 内存，出厂默认只跑 4800 兆赫，等于白白浪费两成游戏帧率！",
+      "subtitle": "BIOS 必改 ①：DDR5 出厂默认仅跑 4800MT/s，不开超频档白白浪费 15%~25% 帧率！",
+      "keywords": [
+        "出厂默认仅跑 4800MT/s",
+        "白白浪费 15%~25% 帧率"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_03.wav",
+      "hasAudio": true,
+      "start": 23.294,
+      "end": 37.119,
+      "duration": 13.825,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_04",
+      "scene": "bios_xmp",
+      "ttsText": "在 BIOS 简易界面首页直接找到内存开关：Intel 平台一键开启 XMP 档案一，AMD 平台一键开启 EXPO 档案一，瞬间解锁标称满血高频！",
+      "subtitle": "EZ Mode 首页一键开启：Intel 选「XMP Profile 1」· AMD 选「EXPO Profile 1」！",
+      "keywords": [
+        "Intel 选 XMP",
+        "AMD 选 EXPO"
+      ],
+      "sfx": "poweron",
+      "audioFile": "vo_04.wav",
+      "hasAudio": true,
+      "start": 37.419,
+      "end": 50.135,
+      "duration": 12.716,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_05",
+      "scene": "bios_rebar_fan",
+      "ttsText": "接着搞定第二和第三项必改：在高级设置里确认 Above 4G Decoding 和 Resizable BAR 都处于开启状态，打通 CPU 直接访问全部显存的高速通道，白嫖额外游戏帧数！",
+      "subtitle": "BIOS 必改 ②：确认开启「Above 4G」与「Resizable BAR」，打通显存直通高速通道！",
+      "keywords": [
+        "Resizable BAR",
+        "打通显存直通高速通道"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_05.wav",
+      "hasAudio": true,
+      "start": 50.685,
+      "end": 64.445,
+      "duration": 13.76,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_06",
+      "scene": "bios_rebar_fan",
+      "ttsText": "第三项点进风扇控制界面，把机箱和散热风扇全部切到 PWM 智能温控模式并选择静音曲线，日常低噪高负载才提速！全部改完按 F10 保存并重启！",
+      "subtitle": "BIOS 必改 ③：风扇切「PWM 智能温控」选静音曲线 → 按 F10 保存退出并重启！",
+      "keywords": [
+        "PWM 智能温控",
+        "按 F10 保存退出"
+      ],
+      "sfx": "pop",
+      "audioFile": "vo_06.wav",
+      "hasAudio": true,
+      "start": 64.745,
+      "end": 78.834,
+      "duration": 14.089,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_07",
+      "scene": "win11_usb",
+      "ttsText": "现在准备安装纯净操作系统：千万别去不明网站下自带全家桶弹窗的盗版 PE！直接用另一台电脑访问微软官网下载官方媒体创建工具，制作一个 8G 以上原版 Win11 启动 U 盘。",
+      "subtitle": "装系统红线：只用微软官网（microsoft.com）原版工具做启动 U 盘，零广告零弹窗！",
+      "keywords": [
+        "微软官网原版工具",
+        "零广告零弹窗"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_07.wav",
+      "hasAudio": true,
+      "start": 79.384,
+      "end": 93.657,
+      "duration": 14.273,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_08",
+      "scene": "win11_usb",
+      "ttsText": "把 U 盘插进主板背部蓝色 USB 3.0 口，开机连按快捷启动键——华硕按 F8、微星按 F11、技嘉按 F12，选中带 UEFI 前缀的 U 盘项，一路下一步装进全新 M.2 固态即可！",
+      "subtitle": "插主板后置 USB 3.0 → 华硕 F8 / 微星 F11 / 技嘉 F12 选「UEFI: U 盘」装入 M.2！",
+      "keywords": [
+        "华硕 F8 / 微星 F11 / 技嘉 F12",
+        "UEFI: U 盘"
+      ],
+      "sfx": "pop",
+      "audioFile": "vo_08.wav",
+      "hasAudio": true,
+      "start": 93.957,
+      "end": 110.706,
+      "duration": 16.749,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_09",
+      "scene": "driver_order",
+      "ttsText": "顺利进入纯净桌面后，拒绝任何第三方驱动流氓软件，按黄金顺序装齐驱动：先去主板官网装芯片组和网卡驱动，再去英伟达或 AMD 官网安装最新独显驱动，最后点一次系统更新补全细节。",
+      "subtitle": "黄金驱动顺序：① 主板官网芯片组/网卡 → ② NVIDIA/AMD 官网显卡驱动 → ③ 系统更新！",
+      "keywords": [
+        "主板官网芯片组/网卡",
+        "官网显卡驱动",
+        "拒绝流氓驱动软件"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_09.wav",
+      "hasAudio": true,
+      "start": 111.256,
+      "end": 127.411,
+      "duration": 16.155,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_10",
+      "scene": "driver_order",
+      "ttsText": "最容易被九成玩家遗忘的一步：在桌面右键进入显示设置里的高级显示，把刷新率从默认的 60 赫兹手动切成你的显示器满血高刷，比如 144 赫兹或 240 赫兹，瞬间丝滑如飞！",
+      "subtitle": "90% 玩家忘开！右键显示设置 → 高级显示 → 手动切换 144Hz / 240Hz 满血高刷新率！",
+      "keywords": [
+        "90% 玩家忘开",
+        "手动切换 144Hz / 240Hz"
+      ],
+      "sfx": "chime",
+      "audioFile": "vo_10.wav",
+      "hasAudio": true,
+      "start": 127.711,
+      "end": 143.499,
+      "duration": 15.788,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_11",
+      "scene": "stress_test",
+      "ttsText": "最后花三分钟验收体检：打开任务管理器核对 CPU 型号、内存速度已跑到 6000 兆赫、固态容量和独立显卡均正确识别，再跑几分钟大型游戏或烤机看满载温度稳定在 75 度上下即大功告成！",
+      "subtitle": "最后 3 分钟体检：核对任务管理器 6000MT/s 与全硬件识别 + 负载温度稳在 60~80℃！",
+      "keywords": [
+        "核对 6000MT/s 识别",
+        "负载温度稳在 60~80℃"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_11.wav",
+      "hasAudio": true,
+      "start": 144.049,
+      "end": 161.221,
+      "duration": 17.172,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_12",
+      "scene": "stress_test",
+      "ttsText": "一切稳如泰山后，把之前留活口的背舱魔术贴轻轻收紧，优雅盖上金属背板和钢化玻璃侧板，撕掉玻璃保护膜，尽情享受你亲手打造的梦想主机吧！",
+      "subtitle": "收紧背舱魔术贴 → 合上金属背板与钢化玻璃侧板 → 撕膜收工，享受你的梦想神机！",
+      "keywords": [
+        "合上金属背板与玻璃侧板",
+        "享受你的梦想神机"
+      ],
+      "sfx": "poweron",
+      "audioFile": "vo_12.wav",
+      "hasAudio": true,
+      "start": 161.521,
+      "end": 174.531,
+      "duration": 13.01,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_13",
+      "scene": "outro",
+      "ttsText": "恭喜你彻底通关《零基础装机必修课》全十集！从认识八大件到亲手一次点亮、调满性能装好系统，你已经是真正的 DIY 装机高手！欢迎点赞投币转发给想装机的朋友，我们下个硬核系列再见！",
+      "subtitle": "🎉 恭喜通关《零基础装机必修课》全 10 集！一键三连转发给想装机的朋友，下个系列再见！",
+      "keywords": [
+        "恭喜通关全 10 集",
+        "一键三连转发"
+      ],
+      "sfx": "chime",
+      "audioFile": "vo_13.wav",
+      "hasAudio": true,
+      "start": 175.081,
+      "end": 191.52,
+      "duration": 16.439,
+      "pauseAfterSec": 1
+    }
+  ]
+}
