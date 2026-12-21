@@ -11,6 +11,7 @@ import { parseArgs, epPaths } from './lib.mjs';
 const args = parseArgs();
 const epId = args.get('--ep', 'ep01-overview');
 const fps = parseInt(args.get('--fps', '30'), 10);
+const wavOnly = args.has('--wav-only');
 
 const paths = epPaths(epId);
 const timeline = JSON.parse(readFileSync(paths.timelineJsonPath, 'utf8'));
@@ -48,7 +49,7 @@ if (voicedCues.length === 0) {
 }
 
 if (!existsSync(bgmWav)) throw new Error('缺少 BGM 音频：' + bgmWav);
-if (!existsSync(srcMp4)) throw new Error('缺少视频底流：' + srcMp4);
+if (!wavOnly && !existsSync(srcMp4)) throw new Error('缺少视频底流：' + srcMp4);
 
 const totalDur = timeline.totalDuration;
 const clipFilters = voicedCues.map((c, idx) => {
@@ -95,6 +96,11 @@ const resMix = spawnSync('ffmpeg', mixArgs, { encoding: 'utf8' });
 if (resMix.status !== 0) {
   console.error(resMix.stderr);
   process.exit(resMix.status || 1);
+}
+
+if (wavOnly) {
+  console.log(`[DONE] 广播级配音母带已生成 -> ${masterWav}`);
+  process.exit(0);
 }
 
 const muxArgs = [

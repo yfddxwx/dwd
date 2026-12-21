@@ -1,0 +1,387 @@
+{
+  "episodeId": "ep00-buying-guide",
+  "episodeCode": "EP00",
+  "seriesName": "零基础装机必修课",
+  "title": "装机物料采购指南：预算分配、平台搭配与渠道防坑",
+  "generatedAt": "2026-12-21T15:43:03.591Z",
+  "ttsBackend": "bailian-cli",
+  "ttsModel": "qwen-audio-3.1-tts-flash",
+  "ttsVoice": "xunanchuan_v3.1",
+  "audioStatus": "voiced",
+  "voicedCues": 16,
+  "totalCues": 16,
+  "totalDuration": 202.041,
+  "scenes": [
+    {
+      "id": "intro",
+      "shortTitle": "01 采购总览",
+      "title": "新手配单四大核心维度",
+      "start": 0,
+      "end": 21.457,
+      "cueCount": 2,
+      "firstCueStart": 0.45
+    },
+    {
+      "id": "budget_ratio",
+      "shortTitle": "02 预算分配",
+      "title": "预算怎么花才不交智商税",
+      "start": 21.457,
+      "end": 47.768,
+      "cueCount": 2,
+      "firstCueStart": 21.666
+    },
+    {
+      "id": "platform_match",
+      "shortTitle": "03 平台兼容",
+      "title": "CPU · 主板 · 内存 · 固态防买错",
+      "start": 47.768,
+      "end": 90.294,
+      "cueCount": 3,
+      "firstCueStart": 47.977
+    },
+    {
+      "id": "power_size",
+      "shortTitle": "04 功率尺寸",
+      "title": "机箱限高限长与电源公式",
+      "start": 90.294,
+      "end": 116.971,
+      "cueCount": 2,
+      "firstCueStart": 90.503
+    },
+    {
+      "id": "channel_tips",
+      "shortTitle": "05 渠道防坑",
+      "title": "靠谱购买渠道与黑名单避雷",
+      "start": 116.971,
+      "end": 152.489,
+      "cueCount": 3,
+      "firstCueStart": 117.18
+    },
+    {
+      "id": "tools_checklist",
+      "shortTitle": "06 工具耗材",
+      "title": "下单顺手带齐的 4 样装机小物",
+      "start": 152.489,
+      "end": 175.388,
+      "cueCount": 2,
+      "firstCueStart": 152.698
+    },
+    {
+      "id": "inspect_outro",
+      "shortTitle": "07 到货验货",
+      "title": "开箱录屏验货与 EP01 衔接",
+      "start": 175.388,
+      "end": 202.041,
+      "cueCount": 2,
+      "firstCueStart": 175.597
+    }
+  ],
+  "cues": [
+    {
+      "id": "vo_01",
+      "scene": "intro",
+      "ttsText": "装机翻车一半不是手残，而是买配件的时候就买错了！接口对不上、电源带不动、机箱塞不下，全都是配单阶段埋的雷。",
+      "subtitle": "装机翻车一半在买错配件：接口不兼容、电源带不动、机箱塞不下！",
+      "keywords": [
+        "买错配件",
+        {
+          "word": "接口不兼容",
+          "danger": true
+        },
+        {
+          "word": "电源带不动",
+          "danger": true
+        }
+      ],
+      "sfx": "chime",
+      "audioFile": "vo_01.wav",
+      "hasAudio": true,
+      "start": 0.45,
+      "end": 10.681,
+      "duration": 10.231,
+      "pauseAfterSec": 0.32
+    },
+    {
+      "id": "vo_02",
+      "scene": "intro",
+      "ttsText": "在正式拧螺丝之前，这集先用三分钟带你摸透预算分配、平台兼容、渠道防坑和开箱验货四大采购步骤，一次买全不退货。",
+      "subtitle": "开工前先搞定采购四步：预算分配 → 平台兼容 → 渠道防坑 → 开箱验货",
+      "keywords": [
+        "预算分配",
+        "平台兼容",
+        "渠道防坑",
+        "开箱验货"
+      ],
+      "sfx": "whoosh",
+      "audioFile": "vo_02.wav",
+      "hasAudio": true,
+      "start": 11.001,
+      "end": 21.116,
+      "duration": 10.115,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_03",
+      "scene": "budget_ratio",
+      "ttsText": "先定预算比例。如果你主要玩大型游戏，显卡预算要占到百分之三十五到四十五，CPU 和主板占百分之二十五到三十，内存和固态占百分之十五左右。",
+      "subtitle": "游戏主机黄金比例：显卡 35%~45%，CPU+主板 25%~30%，内存+固态约 15%",
+      "keywords": [
+        "显卡 35%~45%",
+        "CPU+主板 25%~30%",
+        "内存+固态约 15%"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_03.wav",
+      "hasAudio": true,
+      "start": 21.666,
+      "end": 34.974,
+      "duration": 13.308,
+      "pauseAfterSec": 0.32
+    },
+    {
+      "id": "vo_04",
+      "scene": "budget_ratio",
+      "ttsText": "如果是剪辑渲染或写代码，就适当把预算向 CPU 和大内存倾斜。记住底线：电源和主板供电绝不能图便宜买杂牌，省那两百块风险最大！",
+      "subtitle": "生产力向 CPU 与大内存倾斜 · 底线：电源与主板绝不买杂牌！",
+      "keywords": [
+        "CPU 与大内存",
+        {
+          "word": "电源与主板绝不买杂牌",
+          "danger": true
+        }
+      ],
+      "sfx": "alert",
+      "audioFile": "vo_04.wav",
+      "hasAudio": true,
+      "start": 35.294,
+      "end": 47.427,
+      "duration": 12.133,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_05",
+      "scene": "platform_match",
+      "ttsText": "第二步死磕兼容性，先锁定 CPU 和主板接口！英特尔主流选 LGA1700 配 B760，或 LGA1851 配 Z890；AMD 平台认准 AM5 接口配 B650、B850 或 X870。",
+      "subtitle": "平台严丝合缝：Intel LGA1700/1851 配 B760/Z890；AMD AM5 配 B650/B850/X870",
+      "keywords": [
+        "LGA1700/1851",
+        "AMD AM5",
+        "B650/B850/X870"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_05.wav",
+      "hasAudio": true,
+      "start": 47.977,
+      "end": 67.032,
+      "duration": 19.055,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_06",
+      "scene": "platform_match",
+      "ttsText": "再核对内存代数！新主板大多只支持 DDR5，老平台 B760 才分 DDR4 和 DDR5 两个版本，买错物理缺口根本插不进去。",
+      "subtitle": "核对内存代数：DDR5 与 DDR4 物理防呆口不同，买错主板根本插不进！",
+      "keywords": [
+        "DDR5",
+        "DDR4",
+        {
+          "word": "物理防呆口不同",
+          "danger": true
+        }
+      ],
+      "sfx": "alert",
+      "audioFile": "vo_06.wav",
+      "hasAudio": true,
+      "start": 67.332,
+      "end": 77.964,
+      "duration": 10.632,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_07",
+      "scene": "platform_match",
+      "ttsText": "固态硬盘优先选 M 点 2 接口的 NVMe 协议，主流 PCIe 4 点 0 性价比最高；只有预算充足且主板支持时，再上更热的 PCIe 5 点 0。",
+      "subtitle": "固态认准 M.2 NVMe：主流首选 PCIe 4.0，高预算且主板支持再上 PCIe 5.0",
+      "keywords": [
+        "M.2 NVMe",
+        "PCIe 4.0",
+        "PCIe 5.0"
+      ],
+      "sfx": "whoosh",
+      "audioFile": "vo_07.wav",
+      "hasAudio": true,
+      "start": 78.264,
+      "end": 89.953,
+      "duration": 11.689,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_08",
+      "scene": "power_size",
+      "ttsText": "第三步量好尺寸！先看机箱支持 ATX 大板还是 M-ATX 小板，再对着参数表确认显卡限长和散热器限高，千万别买完盖不上侧板玻璃。",
+      "subtitle": "尺寸三核对：机箱板型（ATX / M-ATX）、显卡限长、散热器限高！",
+      "keywords": [
+        "ATX / M-ATX",
+        "显卡限长",
+        "散热器限高"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_08.wav",
+      "hasAudio": true,
+      "start": 90.503,
+      "end": 102.698,
+      "duration": 12.195,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_09",
+      "scene": "power_size",
+      "ttsText": "电源功率按这套公式算：CPU 加显卡的满载功耗，乘以一点五倍留出余量。优先认准 ATX 3 点 1 标准、金牌全模组电源，后续升级更稳。",
+      "subtitle": "电源公式：(CPU + 显卡功耗) × 1.5 · 优选 ATX 3.1 金牌全模组",
+      "keywords": [
+        "(CPU + 显卡功耗) × 1.5",
+        "ATX 3.1 金牌全模组"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_09.wav",
+      "hasAudio": true,
+      "start": 102.998,
+      "end": 116.63,
+      "duration": 13.632,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_10",
+      "scene": "channel_tips",
+      "ttsText": "去哪买最省心？主板、显卡、电源和固态硬盘，建议优先走品牌官方旗舰店或京东自营，个人送保和退换售后最有保障。",
+      "subtitle": "主板/显卡/电源/固态：优先官方旗舰店或自营，售后与质保最省心",
+      "keywords": [
+        "官方旗舰店或自营",
+        "售后与质保"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_10.wav",
+      "hasAudio": true,
+      "start": 117.18,
+      "end": 128.53,
+      "duration": 11.35,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_11",
+      "scene": "channel_tips",
+      "ttsText": "CPU 和内存故障率极低，预算紧可以买靠谱大店的散片 CPU 省几百块；但新手想省心保三年，直接选原封盒装就对了。",
+      "subtitle": "CPU 选购：预算紧选靠谱大店散片；新手求省心三年质保直接选盒装",
+      "keywords": [
+        "散片",
+        "原封盒装"
+      ],
+      "sfx": "whoosh",
+      "audioFile": "vo_11.wav",
+      "hasAudio": true,
+      "start": 128.83,
+      "end": 139.93,
+      "duration": 11.1,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_12",
+      "scene": "channel_tips",
+      "ttsText": "采购避雷黑名单记牢三样：来路不明的超低价二手矿卡、没有品牌背书的虚标电源、以及清零翻新的无牌杂牌固态，贪便宜最容易翻车！",
+      "subtitle": "三大避雷黑名单：低价二手矿卡、虚标杂牌电源、清零翻新固态！",
+      "keywords": [
+        {
+          "word": "低价二手矿卡",
+          "danger": true
+        },
+        {
+          "word": "虚标杂牌电源",
+          "danger": true
+        },
+        {
+          "word": "清零翻新固态",
+          "danger": true
+        }
+      ],
+      "sfx": "alert",
+      "audioFile": "vo_12.wav",
+      "hasAudio": true,
+      "start": 140.23,
+      "end": 152.148,
+      "duration": 11.918,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_13",
+      "scene": "tools_checklist",
+      "ttsText": "下单配件时顺手把这四样小物一起买了：带磁性的 PH2 大十字螺丝刀、拧 M 点 2 固态的 PH1 小螺丝刀，外加一包理线扎带。",
+      "subtitle": "顺手带齐工具：带磁 PH2 十字螺丝刀 + PH1 小螺丝刀 + 理线扎带",
+      "keywords": [
+        "PH2 十字螺丝刀",
+        "PH1 小螺丝刀",
+        "理线扎带"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_13.wav",
+      "hasAudio": true,
+      "start": 152.698,
+      "end": 165.88,
+      "duration": 13.182,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_14",
+      "scene": "tools_checklist",
+      "ttsText": "再检查散热器有没有自带硅脂，以及提前备好一个 16GB 以上的空白 U 盘，用来制作原版 Windows 11 系统安装盘。",
+      "subtitle": "别漏掉：确认硅脂是否附带，并备好 16GB+ 空白 U 盘装 Win11",
+      "keywords": [
+        "硅脂",
+        "16GB+ 空白 U 盘",
+        "Win11"
+      ],
+      "sfx": "whoosh",
+      "audioFile": "vo_14.wav",
+      "hasAudio": true,
+      "start": 166.18,
+      "end": 175.047,
+      "duration": 8.867,
+      "pauseAfterSec": 0.55
+    },
+    {
+      "id": "vo_15",
+      "scene": "inspect_outro",
+      "ttsText": "全部快递到货后，强烈建议拿起手机一镜到底录开箱视频！先核对封条、外箱型号和序列号一致，撕保护膜之前确认外观无磕碰。",
+      "subtitle": "到货验货铁律：一镜到底录开箱，核对封条与 SN 码，确认无损再撕膜！",
+      "keywords": [
+        "一镜到底录开箱",
+        "封条与 SN 码",
+        "确认无损再撕膜"
+      ],
+      "sfx": "click",
+      "audioFile": "vo_15.wav",
+      "hasAudio": true,
+      "start": 175.597,
+      "end": 186.698,
+      "duration": 11.101,
+      "pauseAfterSec": 0.3
+    },
+    {
+      "id": "vo_16",
+      "scene": "inspect_outro",
+      "ttsText": "配件买齐验完货，我们正式开工！下一集 EP01 用全新写实 3D 带你看懂整机八大核心硬件和五条防翻车铁律，点个收藏马上开始！",
+      "subtitle": "下集 EP01：全新写实 3D 拆解八大核心硬件与五条防翻车铁律 · 收藏开工！",
+      "keywords": [
+        "EP01",
+        "全新写实 3D",
+        "八大核心硬件"
+      ],
+      "sfx": "chime",
+      "audioFile": "vo_16.wav",
+      "hasAudio": true,
+      "start": 186.998,
+      "end": 199.741,
+      "duration": 12.743,
+      "pauseAfterSec": 0.9
+    }
+  ]
+}
