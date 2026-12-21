@@ -1,6 +1,10 @@
 .env
+node_modules/
 episodes/*/snaps/
 episodes/*/audio/*.wav
 episodes/*/audio/.vo-cache.json
 episodes/*/audio/*.tmp.*
 episodes/*/final/*-BGM.mp4
+three-demo/snaps/
+three-ep02/snaps/
+three-pbr2/*/snaps/

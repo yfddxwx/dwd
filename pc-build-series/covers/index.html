@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>《零基础装机必修课》16:9 电影感封面合成舞台</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #04070E;
+      font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans SC", "Segoe UI", sans-serif;
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+    }
+    #cover {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #04070E;
+    }
+    /* 底层视觉：香蕉超写实原画 或 WebGL2 PBR 3D 硬件舞台 */
+    #art-bg, #gl3d {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+    }
+    #art-bg {
+      object-fit: cover;
+      object-position: center center;
+      z-index: 1;
+      display: none;
+    }
+    #gl3d {
+      z-index: 1;
+    }
+    /* 左侧电影暗角羽化，保证超强图文对比度（小缩略图一眼看清！） */
+    #scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background:
+        linear-gradient(96deg,
+          rgba(4, 7, 15, 0.94) 0%,
+          rgba(4, 7, 15, 0.86) 34%,
+          rgba(4, 7, 15, 0.42) 52%,
+          rgba(4, 7, 15, 0.04) 68%,
+          rgba(4, 7, 15, 0.00) 100%),
+        radial-gradient(circle at 20% 22%, var(--glow-a, rgba(56, 189, 248, 0.16)) 0%, rgba(0, 0, 0, 0) 56%),
+        linear-gradient(180deg, rgba(4, 7, 15, 0.36) 0%, rgba(0, 0, 0, 0) 20%, rgba(0, 0, 0, 0) 82%, rgba(4, 7, 15, 0.48) 100%);
+    }
+    /* 极细腻工程精密微网格（仅左侧文字底区淡淡透出） */
+    #grid-overlay {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 960px;
+      height: 1080px;
+      z-index: 4;
+      opacity: 0.12;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.25) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 62%, transparent 100%);
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 62%, transparent 100%);
+    }
+    /* 外框精密描边与顶部高光条 */
+    #frame-border {
+      position: absolute;
+      inset: 22px;
+      z-index: 8;
+      border-radius: 18px;
+      border: 1.5px solid rgba(148, 163, 184, 0.18);
+      pointer-events: none;
+    }
+    #frame-border::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 64px;
+      width: 420px;
+      height: 3px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-1, #38BDF8), var(--accent-2, #34D399), transparent);
+    }
+
+    /* 右上角规格角标（特意放右上角，把右下角 100% 让给 B站/YouTube 时长角标！） */
+    #top-right-tag {
+      position: absolute;
+      top: 52px;
+      right: 58px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: rgba(6, 11, 22, 0.78);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(12px);
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #E2E8F0;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+    #top-right-tag .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-1, #38BDF8);
+      box-shadow: 0 0 14px var(--accent-1, #38BDF8);
+    }
+
+    /* 左侧核心排版容器（严格锁定左侧 920px，零裁切、零撞主视觉） */
+    #typo {
+      position: absolute;
+      left: 84px;
+      top: 86px;
+      bottom: 84px;
+      width: 920px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .ep-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 28px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-1, #38BDF8), var(--accent-2, #22D3EE));
+      color: #05101E;
+      font-family: "JetBrains Mono", Consolas, "Microsoft YaHei", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: 0 10px 30px var(--glow-b, rgba(56, 189, 248, 0.40));
+    }
+    .series-label {
+      font-size: 30px;
+      font-weight: 800;
+      color: #E2E8F0;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+    }
+    .series-sep {
+      width: 2px;
+      height: 26px;
+      background: rgba(148, 163, 184, 0.35);
+    }
+    .series-sub {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-1, #38BDF8);
+      letter-spacing: 0.06em;
+    }
+
+    .hero-block {
+      margin-top: -12px;
+    }
+    .headline-1 {
+      font-size: 124px;
+      font-weight: 900;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      text-shadow: 0 12px 38px rgba(0, 0, 0, 0.90), 0 2px 6px rgba(0, 0, 0, 0.9);
+      white-space: nowrap;
+    }
+    .headline-2 {
+      margin-top: 10px;
+      padding-bottom: 12px;
+      font-size: 120px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      background: linear-gradient(92deg, var(--accent-1, #38BDF8) 0%, var(--accent-2, #FBBF24) 65%, var(--accent-3, #34D399) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.92));
+      white-space: nowrap;
+    }
+
+    .hook-bar {
+      margin-top: 26px;
+      display: inline-flex;
+      align-items: center;
+      padding: 18px 32px 18px 26px;
+      border-radius: 16px;
+      background: rgba(8, 14, 28, 0.84);
+      border: 2px solid var(--border-c, rgba(56, 189, 248, 0.58));
+      border-left: 9px solid var(--accent-1, #38BDF8);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      width: fit-content;
+    }
+    .hook-text {
+      font-size: 38px;
+      font-weight: 800;
+      color: #F8FAFC;
+      letter-spacing: 0.02em;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .hook-text em {
+      font-style: normal;
+      color: var(--hook-hi, #FBBF24);
+    }
+
+    .bottom-row {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 16px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 14px;
+      background: rgba(9, 16, 30, 0.86);
+      border: 1.8px solid rgba(148, 163, 184, 0.34);
+      font-size: 28px;
+      font-weight: 800;
+      color: #F1F5F9;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+      white-space: nowrap;
+    }
+    .chip .c-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent-1, #38BDF8);
+      box-shadow: 0 0 10px var(--accent-1, #38BDF8);
+    }
+    .chip.danger {
+      border-color: rgba(251, 113, 133, 0.68);
+      background: rgba(69, 10, 18, 0.82);
+      color: #FFE4E6;
+    }
+    .chip.danger .c-dot {
+      background: #FB7185;
+      box-shadow: 0 0 12px #FB7185;
+    }
+
+    .footer-tech {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: rgba(148, 163, 184, 0.78);
+    }
+  </style>
+</head>
+<body>
+  <div id="cover">
+    <img id="art-bg" alt="" />
+    <canvas id="gl3d" width="1920" height="1080"></canvas>
+    <div id="scrim"></div>
+    <div id="grid-overlay"></div>
+    <div id="frame-border"></div>
+
+    <div id="top-right-tag">
+      <span class="dot"></span>
+      <span id="tr-text">1080P · 3D 硬核装机</span>
+    </div>
+
+    <div id="typo">
+      <div class="top-meta">
+        <div class="ep-pill" id="ep-pill">EP01 / 10</div>
+        <div class="series-label">零基础装机必修课</div>
+        <div class="series-sep"></div>
+        <div class="series-sub" id="series-sub">3D 硬件拆解</div>
+      </div>
+
+      <div class="hero-block">
+        <div class="headline-1" id="hl-1">零基础装机</div>
+        <div class="headline-2" id="hl-2">全流程必修课</div>
+        <div class="hook-bar">
+          <div class="hook-text" id="hook-text">3D 电影级拆解 · 从八大件到一次点亮</div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div class="chips" id="chips"></div>
+        <div class="footer-tech" id="footer-tech">ZERO-TO-BOOT 3D HARDWARE COURSE · 16:9 CINEMA COVER</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../engine/pc3d-gl.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const glCanvas = document.getElementById('gl3d');
+      const artImg = document.getElementById('art-bg');
+      const gl3d = window.createPC3DEngine ? window.createPC3DEngine(glCanvas) : null;
+
+      /* 若尚无香蕉原画，使用本仓库专属 WebGL2 PBR 3D 硬件英雄特写渲染右侧 56% 主舞台 */
+      function renderFallback3D(id) {
+        if (!gl3d) return;
+        const M4 = gl3d.M4;
+        const t = 4.2;
+
+        if (id === 'ep03') {
+          gl3d.beginFrame({ t, eye: [-1.15, 2.35, 6.6], target: [-1.05, 0.12, 0], fov: 35, floorY: -1.65, accent: [0.10, 0.95, 0.62] });
+          gl3d.drawDimmBank3D(M4.compose(0.75, 0.42, -0.45, 0.14, -0.34, 0, 0.82, 0.82, 0.82), {
+            showSticks: true, stickLift: 0.42, highlightA2B2: true, showNotchLaser: true, latchOpen: 0.62
+          });
+          gl3d.drawM2Bay3D(M4.compose(0.55, -0.92, 1.05, 0.16, -0.22, 0, 0.78, 0.78, 0.78), {
+            showSSD: true, ssdAngle: 0.48, armorState: 'flipped', bluePeel: 0.66
+          });
+          gl3d.endFrame({ showFloor: true });
+        } else if (id === 'ep04') {
+          gl3d.beginFrame({ t, eye: [-1.05, 1.45, 6.2], target: [-0.95, 0.02, 0], fov: 35, floorY: -1.65, accent: [1.0, 0.34, 0.26] });
+          // 散热器翻转朝向镜头，镜面铜底与卷曲警示红膜正对视觉焦点！
+          gl3d.drawCooler3D(M4.compose(0.58, 0.08, 0.05, Math.PI - 0.52, -0.36, 0.12, 1.18, 1.18, 1.18), { peelProgress: 0.62 });
+          gl3d.drawThermalSyringe3D(M4.compose(1.88, -0.58, 0.72, 0.14, -0.20, 0.55, 1.05, 1.05, 1.05), { pushAmt: 0.45 });
+          gl3d.endFrame({ showFloor: true });
+        } else if (id === 'ep05') {
+          gl3d.beginFrame({ t, eye: [-1.15, 3.45, 6.6], target: [-1.05, -0.12, 0], fov: 35, floorY: -1.78, accent: [1.0, 0.22, 0.32] });
+          gl3d.drawCaseTray3D(M4.compose(0.68, -0.68, 0, 0.16, -0.34, 0, 0.90, 0.90, 0.90), {
+            showStray: true, strayRemoveP: 0.0, showIoShield: true, ioShieldP: 1.0, showMobo: true, moboProgress: 0.26
+          });
+          gl3d.endFrame({ showFloor: true });
+        } else if (id === 'ep06') {
+          gl3d.beginFrame({ t, eye: [-1.08, 1.75, 6.2], target: [-0.98, 0.0, 0], fov: 35, floorY: -1.58, accent: [1.0, 0.68, 0.12] });
+          gl3d.drawModularPsuRig3D(M4.compose(0.72, 0.22, -0.25, 0.16, -0.42, 0, 1.02, 1.02, 1.02), {
+            fanDown: false, showPlugs: true, plug24P: 1.0, plugCpuP: 1.0, plugGpuP: 1.0
+          });
+          gl3d.endFrame({ showFloor: true });
+        } else if (id === 'ep07') {
+          gl3d.beginFrame({ t, eye: [-1.05, 1.35, 6.0], target: [-0.95, 0.04, 0], fov: 35, floorY: -1.62, accent: [0.10, 0.95, 0.62] });
+          gl3d.drawGPU3D(M4.compose(0.66, 0.42, -0.15, Math.PI / 2 - 0.42, -0.34, -0.06, 1.08, 1.08, 1.08), { fansOnBoth: true, spin: 7.0 });
+          gl3d.draw12v2x6MacroRig3D(M4.compose(0.95, -0.82, 0.85, 0.14, -0.48, 0, 0.62, 0.62, 0.62), { seatP: 0.26, showStraightZone: false });
+          gl3d.endFrame({ showFloor: true });
+        } else if (id === 'ep08') {
+          gl3d.beginFrame({ t, eye: [-1.02, 2.25, 5.8], target: [-0.92, 0.08, 0], fov: 35, floorY: -1.48, accent: [0.14, 0.84, 1.0] });
+          gl3d.drawFpanelMacro3D(M4.compose(0.55, 0.22, -0.20, 0.20, -0.30, 0, 0.86, 0.86, 0.86), { plugP: 0.68 });
+          gl3d.drawUsb3TypeCRig3D(M4.compose(0.68, -0.78, 0.95, 0.18, -0.22, 0, 0.68, 0.68, 0.68), { insertP: 0.45 });
+          gl3d.endFrame({ showFloor: true });
+        } else if (id === 'ep09') {
+          gl3d.beginFrame({ t, eye: [-1.05, 1.75, 5.9], target: [-0.95, 0.06, 0], fov: 35, floorY: -1.52, accent: [0.10, 0.95, 0.62] });
+          gl3d.drawDebugBoardRig3D(M4.compose(0.65, -0.38, 0.55, 0.28, -0.24, 0, 0.92, 0.92, 0.92), { activeLed: 3 });
+          gl3d.drawMonitor3D(M4.compose(0.95, 0.56, -0.85, 0.02, -0.32, 0, 0.82, 0.82, 0.82));
+          gl3d.endFrame({ showFloor: true });
+        } else if (id === 'ep10') {
+          gl3d.beginFrame({ t, eye: [-1.18, 1.12, 7.2], target: [-1.08, 0.05, 0], fov: 35, floorY: -1.55, accent: [0.12, 0.88, 1.0] });
+          gl3d.drawGrandFinaleRig3D(M4.compose(0.68, 0.05, 0, 0.04, -0.10, 0, 0.96, 0.96, 0.96));
+          gl3d.endFrame({ showFloor: true });
+        } else {
+          gl3d.beginFrame({ t, eye: [-1.15, 1.15, 7.2], target: [-1.05, 0.05, 0], fov: 35, floorY: -1.65, accent: [0.14, 0.84, 1.0] });
+          gl3d.drawCase3D(M4.compose(0.75, 0.05, 0, 0.05, -0.38, 0, 0.82, 0.82, 0.82), { showAirflow: true });
+          gl3d.endFrame({ showFloor: true });
+        }
+      }
+
+      window.renderCover = function (cfg) {
+        return new Promise((resolve, reject) => {
+          const root = document.getElementById('cover');
+          root.style.setProperty('--accent-1', cfg.accent1);
+          root.style.setProperty('--accent-2', cfg.accent2);
+          root.style.setProperty('--accent-3', cfg.accent3 || cfg.accent2);
+          root.style.setProperty('--glow-a', cfg.glowA || 'rgba(56, 189, 248, 0.18)');
+          root.style.setProperty('--glow-b', cfg.glowB || 'rgba(56, 189, 248, 0.40)');
+          root.style.setProperty('--border-c', cfg.borderC || 'rgba(56, 189, 248, 0.56)');
+          root.style.setProperty('--hook-hi', cfg.hookHi || '#FBBF24');
+
+          document.getElementById('ep-pill').textContent = cfg.badge;
+          document.getElementById('series-sub').textContent = cfg.subLabel || '3D 硬件拆解';
+          document.getElementById('tr-text').textContent = cfg.topRight || '1080P · 3D 硬核装机';
+          document.getElementById('hl-1').textContent = cfg.line1;
+          document.getElementById('hl-2').textContent = cfg.line2;
+          document.getElementById('hook-text').innerHTML = cfg.hookHtml;
+          document.getElementById('footer-tech').textContent = cfg.footerTech;
+
+          const chipsEl = document.getElementById('chips');
+          chipsEl.innerHTML = '';
+          for (const ch of cfg.chips) {
+            const div = document.createElement('div');
+            div.className = 'chip' + (ch.danger ? ' danger' : '');
+            div.innerHTML = `<span class="c-dot"></span><span>${ch.text}</span>`;
+            chipsEl.appendChild(div);
+          }
+
+          if (cfg.artUrl) {
+            glCanvas.style.display = 'none';
+            artImg.style.display = 'block';
+            artImg.onload = () => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)));
+            artImg.onerror = () => reject(new Error('Failed to load cover art: ' + cfg.artUrl));
+            artImg.src = cfg.artUrl;
+          } else {
+            artImg.style.display = 'none';
+            glCanvas.style.display = 'block';
+            renderFallback3D(cfg.id);
+            requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)));
+          }
+        });
+      };
+
+      window.COVER_STAGE_READY = true;
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>EP02 Three.js 电影级写实 PBR 3D 升级样片</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #03060C;
+      font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Segoe UI", sans-serif;
+      color: #F8FAFC;
+      -webkit-font-smoothing: antialiased;
+    }
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      background: #03060C;
+    }
+    #gl {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      display: block;
+      z-index: 1;
+    }
+    /* 柔和摄影棚电影暗角（保持主体边缘通透不脏） */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 68% at 58% 50%, rgba(0,0,0,0) 45%, rgba(2,5,11,0.58) 100%),
+        linear-gradient(95deg, rgba(3,6,13,0.72) 0%, rgba(3,6,13,0.22) 34%, rgba(3,6,13,0) 56%);
+    }
+    /* 极简科技感 HUD（左上角集数徽标 + 左下角动态步骤字幕，绝不遮挡 3D 主角！） */
+    #hud-top {
+      position: absolute;
+      top: 42px;
+      left: 52px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .badge {
+      padding: 10px 22px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FBBF24, #F59E0B);
+      color: #06101D;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+    }
+    .subtitle-top {
+      font-size: 22px;
+      font-weight: 700;
+      color: #E2E8F0;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 14px rgba(0, 0, 0, 0.85);
+    }
+    .tag-chip {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(8, 14, 28, 0.72);
+      border: 1.5px solid rgba(56, 189, 248, 0.45);
+      color: #38BDF8;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+    }
+
+    #hud-left {
+      position: absolute;
+      left: 52px;
+      bottom: 58px;
+      z-index: 5;
+      width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .step-kicker {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #FBBF24;
+    }
+    .step-title {
+      font-size: 52px;
+      font-weight: 900;
+      line-height: 1.12;
+      color: #FFFFFF;
+      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.9);
+    }
+    .step-desc {
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: #CBD5E1;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+    }
+    .step-desc em {
+      font-style: normal;
+      color: #FBBF24;
+      font-weight: 800;
+    }
+    .prog-track {
+      margin-top: 8px;
+      width: 340px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(148, 163, 184, 0.22);
+      overflow: hidden;
+    }
+    #prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #FBBF24, #38BDF8, #34D399);
+    }
+
+    #hud-tr {
+      position: absolute;
+      top: 44px;
+      right: 52px;
+      z-index: 5;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      color: rgba(203, 213, 225, 0.78);
+      background: rgba(6, 11, 22, 0.68);
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+  </style>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../node_modules/three/build/three.module.js",
+        "three/addons/": "../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="1920" height="1080"></canvas>
+    <div id="vignette"></div>
+
+    <div id="hud-top">
+      <div class="badge">EP02 · PBR 2.0</div>
+      <div class="subtitle-top">零基础装机必修课 · 写实 3D 升级样片</div>
+      <div class="tag-chip">THREE.JS · PMREM HDRI · PCF SHADOW</div>
+    </div>
+
+    <div id="hud-tr">1080P 60FPS · 00.0s / 15.0s</div>
+
+    <div id="hud-left">
+      <div class="step-kicker" id="step-kicker">STEP 01 · UNLOCK ILM SOCKET</div>
+      <div class="step-title" id="step-title">抬起不锈钢压杆与压盖</div>
+      <div class="step-desc" id="step-desc">压下拨出解锁挂钩，翻开冲压不锈钢固定框，露出精密镀金 <em>LGA 微针脚阵列</em></div>
+      <div class="prog-track"><div id="prog-fill"></div></div>
+    </div>
+  </div>
+
+  <script type="module" src="./ep02-photoreal.js"></script>
+</body>
+</html>
