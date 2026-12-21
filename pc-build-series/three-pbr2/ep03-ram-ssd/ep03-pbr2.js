@@ -449,20 +449,20 @@ function seek(rawT) {
     const lift = easeInOut(inv(c10.start + 1.8, c10.start + 4.2, t));
     screwL.position.y = screwR.position.y = lerp(0.28, 0.92, unScr);
     screwL.rotation.y = screwR.rotation.y = unScr * Math.PI * 6;
-    armorPivot.position.set(lerp(0, -0.45, lift), lerp(0.22, 1.38, lift), lerp(0, 1.65, lift));
+    armorPivot.position.set(lerp(0, -0.35, lift), lerp(0.22, 1.52, lift), lerp(0, 1.25, lift));
     armorPivot.rotation.set(0, 0, 0);
     if (idx === 4) armorPivot.visible = false; // 05 30°斜插时完全隐藏腾出清晰视角！
   } else if (t < c14.start + 3.2) {
-    // ★ vo_13 翻面露出灰色导热硅胶垫 + 天蓝色保护膜丝滑撕离！
+    // ★ vo_13 翻面（-X 轴旋转 -1.18 rad 使底面朝向镜头！）露出灰色导热硅胶垫 + 天蓝色保护膜朝镜头丝滑撕离！
     armorPivot.visible = true;
     const flipIn = easeInOut(inv(c13.start, c13.start + 1.8, t));
     const peel = easeInOut(inv(c13.start + 2.2, c13.end - 0.6, t));
     const flipBack = easeInOut(inv(c14.start + 1.0, c14.start + 3.0, t));
     const f = flipIn * (1 - flipBack);
-    armorPivot.position.set(lerp(-0.45, 0.0, flipBack), lerp(1.18, 0.22, flipBack), lerp(0.85, 0.0, flipBack));
-    armorPivot.rotation.set(f * 2.25, f * 0.14, 0);
-    blueFilm.position.set(lerp(0, 0.72, peel), lerp(-0.105, -0.78, peel), lerp(0, 0.35, peel));
-    blueFilm.rotation.set(peel * 0.45, 0, peel * -0.58);
+    armorPivot.position.set(lerp(-0.35, 0.0, flipBack), lerp(1.32, 0.22, flipBack), lerp(0.65, 0.0, flipBack));
+    armorPivot.rotation.set(-f * 1.18, f * 0.10, 0);
+    blueFilm.position.set(lerp(0, 0.42, peel), lerp(-0.108, -0.58, peel), lerp(0, 0.28, peel));
+    blueFilm.rotation.set(peel * 0.35, 0, peel * -0.45);
     blueFilm.visible = t < c14.start + 1.5;
     screwL.position.y = screwR.position.y = lerp(0.92, 0.28, flipBack);
   } else {
@@ -509,32 +509,32 @@ function seek(rawT) {
       callouts.push({ pos: new THREE.Vector3(slotXs[1], 1.35, slotCenterZ - 0.9), label: '垂直下按 · 听见「咔哒」!', accent: '#34D399', offX: -145, offY: -65 });
     }
   } else if (idx === 3) {
-    yaw = lerp(-0.35, 0.22, lp); dist = 6.4; elev = 3.55; tx = 0.35; ty = 0.32; tz = 0.38;
+    yaw = lerp(-0.35, 0.22, lp); dist = 6.95; elev = 3.95; tx = 0.45; ty = 0.42; tz = 0.38;
     callouts.push(
-      { pos: new THREE.Vector3(-0.22, 0.35, 0.56), label: 'M.2_1 CPU 直连高速槽', accent: '#38BDF8', offX: -130, offY: -75 },
-      { pos: new THREE.Vector3(-1.18, 0.35, 0.56), label: '2280 黄铜螺柱', accent: '#FBBF24', offX: -120, offY: 65, alpha: t >= c10.start ? 1 : 0 }
+      { pos: new THREE.Vector3(-0.22, 0.35, 0.56), label: 'M.2_1 CPU 直连高速槽', accent: '#38BDF8', offX: -120, offY: -108 },
+      { pos: new THREE.Vector3(-1.18, 0.35, 0.56), label: '2280 黄铜螺柱', accent: '#FBBF24', offX: -135, offY: 75, alpha: t >= c10.start ? 1 : 0 }
     );
   } else if (idx === 4) {
     // ★ M.2 30° 斜插经典侧仰微距！
     yaw = lerp(-0.22, 0.14, lp); dist = 5.4; elev = 2.05; tx = 0.45; ty = 0.42; tz = 0.56;
     callouts.push(
       t < c12.start
-        ? { pos: new THREE.Vector3(-0.45, 0.75, 0.56), label: '30° 倾角顺滑斜插!', accent: '#34D399', offX: -125, offY: -80 }
+        ? { pos: new THREE.Vector3(-0.45, 0.75, 0.56), label: '30° 倾角顺滑斜插!', accent: '#34D399', offX: -145, offY: -132 }
         : { pos: new THREE.Vector3(-1.24, 0.28, 0.56), label: '轻压贴平 · 卡扣锁止 ✓', accent: '#34D399', offX: -105, offY: -85 }
     );
   } else if (idx === 5) {
     // ★ 装甲翻面撕除天蓝色导热保护膜特写！
-    yaw = lerp(-0.30, 0.25, lp); dist = 5.6; elev = 2.45; tx = 0.45; ty = 0.85; tz = 0.72;
+    yaw = lerp(-0.26, 0.22, lp); dist = 6.1; elev = 2.55; tx = 0.45; ty = 0.92; tz = 0.65;
     callouts.push(
       t < c14.start + 1.5
-        ? { pos: new THREE.Vector3(-0.15, 1.05, 1.25), label: '蓝色保护膜必须撕净!', accent: '#FB7185', offX: -155, offY: -75 }
+        ? { pos: new THREE.Vector3(-0.25, 1.38, 0.95), label: '蓝色保护膜必须撕净!', accent: '#FB7185', offX: -165, offY: -108 }
         : { pos: new THREE.Vector3(-0.22, 0.42, 0.56), label: '装甲扣紧 · 降温 20°C+ ✓', accent: '#38BDF8', offX: -135, offY: -85 }
     );
   } else {
-    // 07 outro: 塔式风冷 + 五点硅脂预告
-    yaw = lerp(-0.38, 0.32, lp); dist = 7.4; elev = 3.25; tx = 0.45; ty = 0.95; tz = -0.55;
+    // 07 outro: 塔式风冷 + 五点硅脂预告（留足顶部安全边距）
+    yaw = lerp(-0.36, 0.28, lp); dist = 8.95; elev = 3.55; tx = 0.55; ty = 1.28; tz = -0.55;
     callouts.push(
-      { pos: new THREE.Vector3(-0.35, 1.95, -1.05), label: '下集 EP04 · 散热器与硅脂', accent: '#FBBF24', offX: -115, offY: -85 }
+      { pos: new THREE.Vector3(-0.35, 2.05, -1.05), label: '下集 EP04 · 散热器与硅脂', accent: '#FBBF24', offX: -145, offY: -78 }
     );
   }
 
