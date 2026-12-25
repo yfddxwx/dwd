@@ -54,8 +54,8 @@ export function createPcbTextures() {
   const rCtx = roughC.getContext('2d');
   const bCtx = bumpC.getContext('2d');
 
-  cCtx.fillStyle = '#0B0F16'; cCtx.fillRect(0, 0, S, S);
-  rCtx.fillStyle = '#909090'; rCtx.fillRect(0, 0, S, S);
+  cCtx.fillStyle = '#162233'; cCtx.fillRect(0, 0, S, S);
+  rCtx.fillStyle = '#8A8A8A'; rCtx.fillRect(0, 0, S, S);
   bCtx.fillStyle = '#787878'; bCtx.fillRect(0, 0, S, S);
 
   for (let y = 0; y < S; y += 4) {
@@ -80,12 +80,12 @@ export function createPcbTextures() {
         [startX + off + dirX * l2, startY + l1 + l2],
         [startX + off + dirX * l2, startY + l1 + l2 + l3]
       ];
-      for (const [ctx, stroke, lw] of [[cCtx, '#16202E', 2.2], [rCtx, '#424242', 2.4], [bCtx, '#B4B4B4', 2.4]]) {
+      for (const [ctx, stroke, lw] of [[cCtx, '#283D5A', 2.4], [rCtx, '#424242', 2.4], [bCtx, '#B4B4B4', 2.4]]) {
         ctx.strokeStyle = stroke; ctx.lineWidth = lw;
         ctx.beginPath(); pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y))); ctx.stroke();
       }
       const end = pts[pts.length - 1];
-      cCtx.fillStyle = '#6E5B32'; cCtx.beginPath(); cCtx.arc(end[0], end[1], 3.2, 0, Math.PI * 2); cCtx.fill();
+      cCtx.fillStyle = '#9E8145'; cCtx.beginPath(); cCtx.arc(end[0], end[1], 3.2, 0, Math.PI * 2); cCtx.fill();
       cCtx.fillStyle = '#04060A'; cCtx.beginPath(); cCtx.arc(end[0], end[1], 1.4, 0, Math.PI * 2); cCtx.fill();
     }
   }
@@ -142,8 +142,12 @@ export function createStudioFloorTexture() {
   const S = 1024;
   const c = makeCanvas(S, S);
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#05080F'; ctx.fillRect(0, 0, S, S);
-  ctx.strokeStyle = 'rgba(56,189,248,0.06)'; ctx.lineWidth = 1;
+  ctx.fillStyle = '#111C30'; ctx.fillRect(0, 0, S, S);
+  const pool = ctx.createRadialGradient(S / 2, S / 2, 40, S / 2, S / 2, S * 0.65);
+  pool.addColorStop(0, 'rgba(56, 189, 248, 0.14)');
+  pool.addColorStop(1, 'rgba(17, 28, 48, 0)');
+  ctx.fillStyle = pool; ctx.fillRect(0, 0, S, S);
+  ctx.strokeStyle = 'rgba(96, 165, 250, 0.16)'; ctx.lineWidth = 1.2;
   for (let i = 0; i <= S; i += 128) {
     ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, S); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(S, i); ctx.stroke();
@@ -156,22 +160,22 @@ export function createStudioFloorTexture() {
 export function createMoboBoxTextures() {
   const topC = makeCanvas(1024, 1024);
   const tCtx = topC.getContext('2d');
-  tCtx.fillStyle = '#181E29'; tCtx.fillRect(0, 0, 1024, 1024);
-  tCtx.strokeStyle = 'rgba(255,255,255,0.025)'; tCtx.lineWidth = 2;
+  tCtx.fillStyle = '#243248'; tCtx.fillRect(0, 0, 1024, 1024);
+  tCtx.strokeStyle = 'rgba(255,255,255,0.035)'; tCtx.lineWidth = 2;
   for (let i = -1024; i < 2048; i += 14) {
     tCtx.beginPath(); tCtx.moveTo(i, 0); tCtx.lineTo(i + 1024, 1024); tCtx.stroke();
   }
-  tCtx.strokeStyle = 'rgba(56,189,248,0.45)'; tCtx.lineWidth = 6;
+  tCtx.strokeStyle = 'rgba(56,189,248,0.58)'; tCtx.lineWidth = 6;
   tCtx.strokeRect(22, 22, 980, 980);
-  tCtx.fillStyle = 'rgba(248,250,252,0.78)'; tCtx.font = '800 32px "Segoe UI",sans-serif';
+  tCtx.fillStyle = 'rgba(248,250,252,0.88)'; tCtx.font = '800 32px "Segoe UI",sans-serif';
   tCtx.textAlign = 'left'; tCtx.fillText('Z890 / X870 PRO GAMING WIFI', 48, 978);
-  tCtx.fillStyle = 'rgba(251,191,36,0.85)'; tCtx.font = '700 22px Consolas,monospace';
+  tCtx.fillStyle = 'rgba(251,191,36,0.92)'; tCtx.font = '700 22px Consolas,monospace';
   tCtx.textAlign = 'right'; tCtx.fillText('ANTI-STATIC WORKBENCH', 976, 976);
 
   const sideC = makeCanvas(1024, 192);
   const sCtx = sideC.getContext('2d');
   const g = sCtx.createLinearGradient(0, 0, 1024, 0);
-  g.addColorStop(0, '#121824'); g.addColorStop(0.5, '#1D2738'); g.addColorStop(1, '#121824');
+  g.addColorStop(0, '#1C283C'); g.addColorStop(0.5, '#2B3B55'); g.addColorStop(1, '#1C283C');
   sCtx.fillStyle = g; sCtx.fillRect(0, 0, 1024, 192);
   sCtx.fillStyle = '#38BDF8'; sCtx.fillRect(0, 0, 1024, 12);
   sCtx.fillStyle = '#F59E0B'; sCtx.fillRect(36, 62, 16, 68);
@@ -198,7 +202,7 @@ export function createNvmeLabelTexture() {
 export function createPsuLabelTexture() {
   const c = makeCanvas(512, 256);
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#121824'; ctx.fillRect(0, 0, 512, 256);
+  ctx.fillStyle = '#1D2A40'; ctx.fillRect(0, 0, 512, 256);
   ctx.fillStyle = '#F59E0B'; ctx.fillRect(0, 0, 14, 256);
   ctx.fillStyle = '#F8FAFC'; ctx.font = '900 88px "Segoe UI",sans-serif';
   ctx.textAlign = 'left'; ctx.fillText('850W', 38, 118);
@@ -209,13 +213,13 @@ export function createPsuLabelTexture() {
   return wrapTex(c, true, false);
 }
 
-export function createRetailBoxTexture({ badge = 'OFFICIAL', title = 'HARDWARE', sub = 'SEALED · WARRANTY', accent = '#38BDF8', dark = '#121926' } = {}) {
+export function createRetailBoxTexture({ badge = 'OFFICIAL', title = 'HARDWARE', sub = 'SEALED · WARRANTY', accent = '#38BDF8', dark = '#1D2940' } = {}) {
   const c = makeCanvas(512, 640);
   const ctx = c.getContext('2d');
   const g = ctx.createLinearGradient(0, 0, 512, 640);
-  g.addColorStop(0, '#1B2538');
+  g.addColorStop(0, '#283956');
   g.addColorStop(0.55, dark);
-  g.addColorStop(1, '#090D16');
+  g.addColorStop(1, '#131D2F');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 512, 640);
 
@@ -273,10 +277,10 @@ export function createRetailBoxTexture({ badge = 'OFFICIAL', title = 'HARDWARE',
   return wrapTex(c, true, false);
 }
 
-/* ==================== 2. 暗棚摄影棚软箱 PMREM HDRI & 渲染管线 ==================== */
+/* ==================== 2. 明亮科技摄影棚 6 软箱 PMREM HDRI & 渲染管线 ==================== */
 function buildStudioEnvironment(renderer) {
   const envScene = new THREE.Scene();
-  envScene.background = new THREE.Color(0x03050a);
+  envScene.background = new THREE.Color(0x24344d);
   const addPanel = (pos, rot, w, h, color, intensity) => {
     const mesh = new THREE.Mesh(
       new THREE.PlaneGeometry(w, h),
@@ -285,10 +289,12 @@ function buildStudioEnvironment(renderer) {
     mesh.position.set(...pos); mesh.rotation.set(...rot);
     envScene.add(mesh);
   };
-  addPanel([3.2, 8.8, 2.2], [Math.PI / 2.2, -0.25, 0], 10.5, 3.2, 0xfffdf8, 2.6);
-  addPanel([-8.5, 4.2, 3.5], [0, Math.PI / 2.4, 0], 7.5, 3.2, 0xffb85c, 2.8);
-  addPanel([1.5, 4.8, -8.5], [0.25, 0, 0], 11.0, 2.0, 0x38bdf8, 2.2);
-  addPanel([-1.5, 2.5, 9.0], [0, Math.PI, 0], 7.5, 2.2, 0x93c5fd, 1.1);
+  addPanel([2.5, 9.2, 2.0], [Math.PI / 2.2, -0.20, 0], 14.0, 6.5, 0xffffff, 4.0);
+  addPanel([-7.5, 4.8, 6.2], [0, Math.PI / 3.2, 0], 9.5, 4.8, 0xfff3de, 4.0);
+  addPanel([7.5, 4.5, 6.5], [0, -Math.PI / 3.2, 0], 9.0, 4.5, 0xe0f2fe, 3.2);
+  addPanel([0, 3.2, 10.5], [0, Math.PI, 0], 11.0, 4.2, 0xf0f9ff, 2.6);
+  addPanel([1.0, 5.2, -9.0], [0.22, 0, 0], 13.0, 2.8, 0x38bdf8, 3.0);
+  addPanel([-9.5, 3.5, -1.5], [0, Math.PI / 2.1, 0], 8.0, 3.5, 0xffc978, 2.8);
   const pmrem = new THREE.PMREMGenerator(renderer);
   pmrem.compileEquirectangularShader();
   const rt = pmrem.fromScene(envScene, 0.03);
@@ -303,12 +309,12 @@ export function createPbr2Studio(glCanvas) {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.04;
+  renderer.toneMappingExposure = 1.24;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x03050a);
-  scene.fog = new THREE.FogExp2(0x03050a, 0.018);
+  scene.background = new THREE.Color(0x111b2e);
+  scene.fog = new THREE.FogExp2(0x111b2e, 0.011);
   scene.environment = buildStudioEnvironment(renderer);
 
   const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 80);
@@ -316,7 +322,7 @@ export function createPbr2Studio(glCanvas) {
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(54, 54),
     new THREE.MeshStandardMaterial({
-      map: createStudioFloorTexture(), color: 0x090d16, metalness: 0.72, roughness: 0.24, envMapIntensity: 0.78
+      map: createStudioFloorTexture(), color: 0x1a2740, metalness: 0.52, roughness: 0.34, envMapIntensity: 0.95
     })
   );
   floor.rotation.x = -Math.PI / 2;
@@ -324,7 +330,10 @@ export function createPbr2Studio(glCanvas) {
   floor.receiveShadow = true;
   scene.add(floor);
 
-  const keyLight = new THREE.DirectionalLight(0xfffaf0, 2.0);
+  const hemiLight = new THREE.HemisphereLight(0xe6f2ff, 0x3b4e6b, 1.45);
+  scene.add(hemiLight);
+
+  const keyLight = new THREE.DirectionalLight(0xfffaf0, 2.85);
   keyLight.position.set(5.2, 8.8, 5.6);
   keyLight.castShadow = true;
   keyLight.shadow.mapSize.set(1536, 1536);
@@ -338,18 +347,18 @@ export function createPbr2Studio(glCanvas) {
   keyLight.shadow.normalBias = 0.015;
   scene.add(keyLight);
 
-  const warmPinSpot = new THREE.SpotLight(0xffb454, 14, 24, Math.PI / 3.4, 0.6, 1.3);
+  const warmPinSpot = new THREE.SpotLight(0xffd08a, 18, 24, Math.PI / 3.4, 0.6, 1.3);
   warmPinSpot.position.set(-5.8, 4.8, 5.2);
   warmPinSpot.target.position.set(0, 0.4, 0);
   scene.add(warmPinSpot, warmPinSpot.target);
 
-  const cyanRimSpot = new THREE.SpotLight(0x38bdf8, 8.5, 26, Math.PI / 2.8, 0.65, 1.3);
+  const cyanRimSpot = new THREE.SpotLight(0x38bdf8, 13, 26, Math.PI / 2.8, 0.65, 1.3);
   cyanRimSpot.position.set(5.2, 4.8, -6.4);
   cyanRimSpot.target.position.set(-0.6, 0.4, 0);
   scene.add(cyanRimSpot, cyanRimSpot.target);
 
-  const frontFill = new THREE.DirectionalLight(0xdbeafe, 0.65);
-  frontFill.position.set(-2.5, 3.6, 8.0);
+  const frontFill = new THREE.DirectionalLight(0xe0f2fe, 1.55);
+  frontFill.position.set(-2.2, 4.2, 8.5);
   scene.add(frontFill);
 
   const renderTarget = new THREE.WebGLRenderTarget(W, H, {
@@ -358,45 +367,45 @@ export function createPbr2Studio(glCanvas) {
   });
   const composer = new EffectComposer(renderer, renderTarget);
   composer.addPass(new RenderPass(scene, camera));
-  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.20, 0.42, 1.65));
+  composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.18, 0.38, 1.95));
   composer.addPass(new OutputPass());
 
-  return { renderer, scene, camera, composer, lights: { keyLight, warmPinSpot, cyanRimSpot, frontFill }, floor };
+  return { renderer, scene, camera, composer, lights: { hemiLight, keyLight, warmPinSpot, cyanRimSpot, frontFill }, floor };
 }
 
 export function createPbr2Materials() {
   const pcbTex = createPcbTextures();
   const nickelTex = createBrushedMetalTextures('#C8D0DA', 0.10, false);
   const steelTex = createBrushedMetalTextures('#A4AEB9', 0.13, false);
-  const anodizedTex = createBrushedMetalTextures('#1B222E', 0.06, true);
+  const anodizedTex = createBrushedMetalTextures('#243044', 0.06, true);
   return {
     pcb: new THREE.MeshStandardMaterial({
       map: pcbTex.map, roughnessMap: pcbTex.roughnessMap, bumpMap: pcbTex.bumpMap,
-      bumpScale: 0.008, metalness: 0.16, roughness: 0.76, envMapIntensity: 0.65
+      bumpScale: 0.008, metalness: 0.16, roughness: 0.72, envMapIntensity: 0.85
     }),
     brushedNickel: new THREE.MeshStandardMaterial({
       map: nickelTex.map, roughnessMap: nickelTex.roughnessMap, bumpMap: nickelTex.bumpMap,
-      bumpScale: 0.004, metalness: 0.94, roughness: 0.28, envMapIntensity: 1.15
+      bumpScale: 0.004, metalness: 0.90, roughness: 0.30, envMapIntensity: 1.05
     }),
     stainless: new THREE.MeshStandardMaterial({
       map: steelTex.map, roughnessMap: steelTex.roughnessMap, bumpMap: steelTex.bumpMap,
-      bumpScale: 0.0045, metalness: 0.92, roughness: 0.30, envMapIntensity: 1.05
+      bumpScale: 0.0045, metalness: 0.88, roughness: 0.32, envMapIntensity: 1.0
     }),
-    chrome: new THREE.MeshStandardMaterial({ color: 0xd0d8e2, metalness: 0.96, roughness: 0.18, envMapIntensity: 1.2 }),
-    brushedSteel: new THREE.MeshStandardMaterial({ map: steelTex.map, metalness: 0.90, roughness: 0.26, envMapIntensity: 1.05 }),
+    chrome: new THREE.MeshStandardMaterial({ color: 0xd8e0ea, metalness: 0.94, roughness: 0.20, envMapIntensity: 1.1 }),
+    brushedSteel: new THREE.MeshStandardMaterial({ map: steelTex.map, metalness: 0.86, roughness: 0.28, envMapIntensity: 1.0 }),
     anodizedDark: new THREE.MeshStandardMaterial({
       map: anodizedTex.map, bumpMap: anodizedTex.bumpMap, bumpScale: 0.004,
-      color: 0x1b2330, metalness: 0.80, roughness: 0.38, envMapIntensity: 1.25
+      color: 0x334259, metalness: 0.72, roughness: 0.36, envMapIntensity: 1.4
     }),
     anodizedGunmetal: new THREE.MeshStandardMaterial({
-      map: anodizedTex.map, color: 0x334155, metalness: 0.86, roughness: 0.30, envMapIntensity: 1.35
+      map: anodizedTex.map, color: 0x4f627d, metalness: 0.80, roughness: 0.28, envMapIntensity: 1.45
     }),
-    darkMetal: new THREE.MeshStandardMaterial({ color: 0x131922, metalness: 0.82, roughness: 0.32 }),
-    chokeMatte: new THREE.MeshStandardMaterial({ color: 0x1e2430, metalness: 0.35, roughness: 0.56 }),
-    darkPlastic: new THREE.MeshStandardMaterial({ color: 0x161c26, metalness: 0.08, roughness: 0.48 }),
-    cavityBlack: new THREE.MeshStandardMaterial({ color: 0x05070b, metalness: 0.05, roughness: 0.85 }),
-    cpuSubstrate: new THREE.MeshStandardMaterial({ color: 0x0d463a, metalness: 0.22, roughness: 0.40, envMapIntensity: 0.85 }),
-    lgaGold: new THREE.MeshStandardMaterial({ color: 0xe2ad3f, metalness: 0.96, roughness: 0.22, envMapIntensity: 1.55 }),
+    darkMetal: new THREE.MeshStandardMaterial({ color: 0x2c3a4f, metalness: 0.75, roughness: 0.32 }),
+    chokeMatte: new THREE.MeshStandardMaterial({ color: 0x38465c, metalness: 0.32, roughness: 0.52 }),
+    darkPlastic: new THREE.MeshStandardMaterial({ color: 0x2c384a, metalness: 0.08, roughness: 0.44 }),
+    cavityBlack: new THREE.MeshStandardMaterial({ color: 0x0d131d, metalness: 0.05, roughness: 0.82 }),
+    cpuSubstrate: new THREE.MeshStandardMaterial({ color: 0x15735e, metalness: 0.20, roughness: 0.38, envMapIntensity: 0.95 }),
+    lgaGold: new THREE.MeshStandardMaterial({ color: 0xf2c14e, metalness: 0.94, roughness: 0.22, envMapIntensity: 1.65 }),
     copper: new THREE.MeshStandardMaterial({ color: 0xc97732, metalness: 0.94, roughness: 0.24, envMapIntensity: 1.3 }),
     smdTan: new THREE.MeshStandardMaterial({ color: 0xc29252, metalness: 0.45, roughness: 0.35 }),
     glowGold: new THREE.MeshStandardMaterial({ color: 0xfde047, emissive: 0xf59e0b, emissiveIntensity: 2.3, metalness: 0.4, roughness: 0.2 }),
@@ -436,7 +445,7 @@ export const HW3D = {
 
     const boxSideMat = new THREE.MeshStandardMaterial({ map: boxTex.side, roughness: 0.78, metalness: 0.04 });
     const boxTopMat = new THREE.MeshStandardMaterial({ map: boxTex.top, roughness: 0.80, metalness: 0.03 });
-    const boxPlainMat = new THREE.MeshStandardMaterial({ color: 0x151b26, roughness: 0.85, metalness: 0.03 });
+    const boxPlainMat = new THREE.MeshStandardMaterial({ color: 0x222f44, roughness: 0.82, metalness: 0.04 });
     const moboBox = new THREE.Mesh(
       new THREE.BoxGeometry(5.6, 0.44, 6.6),
       [boxSideMat, boxSideMat, boxTopMat, boxPlainMat, boxSideMat, boxSideMat]

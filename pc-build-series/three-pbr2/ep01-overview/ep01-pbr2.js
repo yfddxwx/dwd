@@ -207,7 +207,7 @@ function seek(rawT) {
 
   let yaw = 0, dist = 8.0, elev = 3.4, tx = -0.65, ty = 0.85, tz = 0;
   const callouts = [];
-  lights.frontFill.intensity = 0.68;
+  lights.frontFill.intensity = 1.55;
 
   if (idx === 0) {
     yaw = lerp(-0.38, 0.32, lp); dist = 10.6; elev = 3.85; tx = 0.72; ty = 1.25;

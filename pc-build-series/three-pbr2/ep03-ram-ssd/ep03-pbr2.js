@@ -39,7 +39,7 @@ scene.add(rig);
 
 const boxSideMat = new THREE.MeshStandardMaterial({ map: boxTex.side, roughness: 0.78, metalness: 0.04 });
 const boxTopMat = new THREE.MeshStandardMaterial({ map: boxTex.top, roughness: 0.80, metalness: 0.03 });
-const boxPlainMat = new THREE.MeshStandardMaterial({ color: 0x151b26, roughness: 0.85, metalness: 0.03 });
+const boxPlainMat = new THREE.MeshStandardMaterial({ color: 0x222f44, roughness: 0.82, metalness: 0.04 });
 const moboBox = new THREE.Mesh(
   new THREE.BoxGeometry(6.6, 0.44, 7.0),
   [boxSideMat, boxSideMat, boxTopMat, boxPlainMat, boxSideMat, boxSideMat]
@@ -487,7 +487,7 @@ function seek(rawT) {
   // ---------- F) 7 场电影级机位运镜（严控右侧玻璃卡安全区！） ----------
   let yaw = -0.35, dist = 7.6, elev = 3.6, tx = 0.72, ty = 0.48, tz = -0.15;
   const callouts = [];
-  lights.frontFill.intensity = 0.68;
+  lights.frontFill.intensity = 1.55;
 
   if (idx === 0) {
     yaw = lerp(-0.42, 0.26, lp); dist = 8.4; elev = 3.8; tx = 0.75; ty = 0.65; tz = -0.15;

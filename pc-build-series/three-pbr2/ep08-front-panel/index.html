@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>EP08 · 机箱跳线与背线理线实战（Three.js PBR 2.0）</title>
+  <link rel="icon" href="data:," />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1920px; height: 1080px; overflow: hidden; background: #111b2e; font-family: "PingFang SC","Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif; color: #f8fafc; }
+    #stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #111b2e; }
+    #gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; z-index: 1; }
+    #vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse 78% 78% at 45% 50%, rgba(0,0,0,0) 60%, rgba(6,12,24,0.24) 100%); }
+    #hud { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; z-index: 3; pointer-events: none; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../../node_modules/three/build/three.module.js",
+        "three/addons/": "../../node_modules/three/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="1920" height="1080"></canvas>
+    <div id="vignette"></div>
+    <canvas id="hud" width="1920" height="1080"></canvas>
+  </div>
+  <script src="../../engine/hw-kit.js"></script>
+  <script src="../../episodes/ep08-front-panel/timeline.js"></script>
+  <script type="module" src="./ep08-pbr2.js"></script>
+</body>
+</html>

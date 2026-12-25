@@ -64,7 +64,7 @@ scene.add(gWork);
 
 const boxSideMat = new THREE.MeshStandardMaterial({ map: boxTex.side, roughness: 0.78, metalness: 0.04 });
 const boxTopMat = new THREE.MeshStandardMaterial({ map: boxTex.top, roughness: 0.80, metalness: 0.03 });
-const boxPlainMat = new THREE.MeshStandardMaterial({ color: 0x151b26, roughness: 0.85, metalness: 0.03 });
+const boxPlainMat = new THREE.MeshStandardMaterial({ color: 0x222f44, roughness: 0.82, metalness: 0.04 });
 const moboBox = new THREE.Mesh(
   new THREE.BoxGeometry(6.4, 0.44, 6.8),
   [boxSideMat, boxSideMat, boxTopMat, boxPlainMat, boxSideMat, boxSideMat]
@@ -247,21 +247,21 @@ function buildHollowPwmFan(size = 1.24) {
   const exhaustStruts = new THREE.Group();
   exhaustStruts.position.z = -dep / 2 - 0.005;
   for (let i = 0; i < 4; i++) {
-    const strut = new THREE.Mesh(new THREE.BoxGeometry(size * 0.88, 0.045, 0.025), mats.anodizedGunmetal);
+    const strut = new THREE.Mesh(new THREE.BoxGeometry(size * 0.88, 0.068, 0.032), mats.brushedNickel);
     strut.rotation.z = (i * Math.PI) / 4 + Math.PI / 8;
     exhaustStruts.add(strut);
   }
-  const exhaustRing = new THREE.Mesh(new THREE.TorusGeometry(size * 0.42, 0.022, 8, 32), mats.glowGold);
-  exhaustRing.position.z = -0.01;
+  const exhaustRing = new THREE.Mesh(new THREE.TorusGeometry(size * 0.42, 0.024, 8, 32), mats.glowGold);
+  exhaustRing.position.z = -0.012;
   exhaustStruts.add(exhaustRing);
   fg.add(exhaustStruts);
 
-  // 旋转扇叶组
+  // 旋转扇叶组（使用拉丝金属保证暗棚内清晰立体！）
   const rotor = new THREE.Group();
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.14, 20), mats.brushedNickel);
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.16, 20), mats.brushedNickel);
   hub.rotation.x = Math.PI / 2; rotor.add(hub);
   for (let i = 0; i < 7; i++) {
-    const bl = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.36, 0.03), mats.anodizedGunmetal);
+    const bl = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.36, 0.032), mats.brushedSteel);
     const a = (i / 7) * Math.PI * 2;
     bl.position.set(Math.cos(a) * 0.32, Math.sin(a) * 0.32, 0);
     bl.rotation.set(0.45, 0, a + 0.25);
@@ -358,9 +358,9 @@ scene.add(gAio);
 
 // ---------- 7) 片尾 EP05 机箱 9 颗铜柱预告 ----------
 const gOutroCase = new THREE.Group();
-const tray = new THREE.Mesh(new RoundedBoxGeometry(3.2, 3.8, 0.14, 2, 0.02), mats.anodizedDark);
-tray.position.set(1.65, 1.85, -0.45);
-tray.rotation.y = -0.35;
+const tray = new THREE.Mesh(new RoundedBoxGeometry(3.0, 3.6, 0.14, 2, 0.02), mats.anodizedGunmetal);
+tray.position.set(3.45, 1.80, -1.65);
+tray.rotation.y = -0.45;
 gOutroCase.add(tray);
 for (let r = 0; r < 3; r++) {
   for (let c = 0; c < 3; c++) {
@@ -578,10 +578,10 @@ function seek(rawT) {
   // ---------- F) 7 场平滑机位运镜（严格避开右侧玻璃卡！） ----------
   let yaw = -0.35, dist = 8.0, elev = 3.5, tx = 0.65, ty = 0.75, tz = -0.25;
   const callouts = [];
-  lights.frontFill.intensity = 0.72;
+  lights.frontFill.intensity = 1.55;
 
   if (idx === 0) {
-    yaw = lerp(-0.42, 0.28, lp); dist = 8.8; elev = 3.65; tx = 0.75; ty = 1.05; tz = -0.35;
+    yaw = lerp(-0.42, 0.28, lp); dist = 10.2; elev = 3.9; tx = 0.75; ty = 1.28; tz = -0.35;
     callouts.push(
       { pos: new THREE.Vector3(cpuCenter.x, 2.35, cpuCenter.z), label: '塔式风冷 + 铜底撕膜', accent: '#FBBF24', offX: -120, offY: -55 },
       { pos: new THREE.Vector3(1.42, 1.05, -0.92), label: 'A2/B2 已就位', accent: '#38BDF8', offX: 15, offY: -55 }
@@ -605,6 +605,7 @@ function seek(rawT) {
     );
   } else if (idx === 4) {
     if (t < c10.start) {
+      lights.frontFill.intensity = 2.0;
       yaw = 0; dist = 6.4; elev = 1.65; tx = 0.72; ty = 1.35; tz = 0;
       const isBack = inv(c09.start, c09.end, t) > 0.5;
       callouts.push({ pos: new THREE.Vector3(0, 2.55, 0), label: isBack ? '塑料十字支架面 = 出风面' : '光面无支架 = 进风面', accent: isBack ? '#FBBF24' : '#38BDF8', offX: -10, offY: -45 });
@@ -622,8 +623,8 @@ function seek(rawT) {
       { pos: new THREE.Vector3(-0.55, 2.02, -0.2), label: 'CPU 水冷头（低于冷排 ✓）', accent: '#FBBF24', offX: -145, offY: 55 }
     );
   } else {
-    yaw = lerp(-0.35, 0.22, lp); dist = 9.4; elev = 3.35; tx = 0.85; ty = 1.45; tz = -0.35;
-    callouts.push({ pos: new THREE.Vector3(1.65, 2.55, -0.45), label: '下集 EP05 · 9 颗铜柱防短路', accent: '#FBBF24', offX: -105, offY: -72 });
+    yaw = lerp(-0.28, 0.18, lp); dist = 11.4; elev = 3.45; tx = 1.55; ty = 1.55; tz = -0.65;
+    callouts.push({ pos: new THREE.Vector3(3.45, 2.55, -1.65), label: '下集 EP05 · 9 颗铜柱防短路', accent: '#FBBF24', offX: -125, offY: -65 });
   }
 
   camera.position.set(tx + Math.sin(yaw) * dist, elev, tz + Math.cos(yaw) * dist);

@@ -54,7 +54,7 @@ const addPedestal = (x, h, colorHex, labelObj, yOff = 0.35) => {
   const grp = new THREE.Group();
   const base = new THREE.Mesh(
     new THREE.BoxGeometry(1.52, h, 1.52),
-    new THREE.MeshStandardMaterial({ color: 0x101827, roughness: 0.38, metalness: 0.72 })
+    new THREE.MeshStandardMaterial({ color: 0x26364f, roughness: 0.42, metalness: 0.55 })
   );
   base.position.y = h / 2 - 0.16; base.castShadow = true; base.receiveShadow = true; grp.add(base);
   const rim = new THREE.Mesh(
@@ -266,7 +266,7 @@ function seek(rawT) {
 
   let yaw = 0, dist = 7.8, elev = 3.2, tx = -0.75, ty = 1.0, tz = 0;
   const callouts = [];
-  lights.frontFill.intensity = 0.72;
+  lights.frontFill.intensity = 1.55;
 
   if (idx === 0) {
     yaw = lerp(-0.38, 0.32, lp); dist = 10.6; elev = 3.85; tx = 0.72; ty = 1.25;
