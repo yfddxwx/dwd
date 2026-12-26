@@ -18,3 +18,6 @@ gemini-4-apple/final/gemini_beat_128bpm.wav
 claude-fable-5.2/final/claude_beat_118bpm.wav
 gemini-helium-google-9x16/final/helium_google_132bpm.wav
 gemini-helium-google-9x16/audio/helium_master_vo.wav
+
+# Rendered video deliverables (host via GitHub Releases / cloud storage to avoid 100 MiB Git limit)
+*.mp4

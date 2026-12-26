@@ -55,7 +55,7 @@
       ctx.fillStyle = '#06111F';
       ctx.font = `800 20px ${K.FONT_MONO}`;
       ctx.textAlign = 'center';
-      ctx.fillText(`${timeline.episodeCode} / 10`, 99, 45);
+      ctx.fillText(`${timeline.episodeCode} / ${timeline.totalEpisodes || 11}`, 99, 45);
 
       ctx.fillStyle = '#F8FAFC';
       ctx.font = `700 22px ${K.FONT_CN}`;

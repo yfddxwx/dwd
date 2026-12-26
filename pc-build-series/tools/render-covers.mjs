@@ -1,10 +1,10 @@
 /* =========================================================================
-   tools/render-covers.mjs —— 批量导出全套 11 张 1920×1080 电影感 B站/YouTube 封面
+   tools/render-covers.mjs —— 批量导出全套 12 张 1920×1080 电影感 B站/YouTube 封面（总封面 + EP00–EP10）
    - 若 covers/art/<id>_art.jpg(或 .png) 存在，优先使用香蕉模型 3D 暗棚超写实原画；
    - 否则自动启用本仓库 WebGL2 PBR 3D 硬件英雄特写无缝补齐；
    - 用法：
        node pc-build-series/tools/render-covers.mjs
-       node pc-build-series/tools/render-covers.mjs --only 00_master,ep01,ep02
+       node pc-build-series/tools/render-covers.mjs --only 00_master,ep00,ep01,ep02
    ========================================================================= */
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
@@ -25,26 +25,45 @@ const COVERS = [
   {
     id: '00_master',
     outName: '00_SERIES_MASTER_cover.png',
-    badge: '全 10 集完结',
+    badge: '全 11 集完结',
     subLabel: '硬核合集总封面',
-    topRight: '1080P · 10 EPISODES',
+    topRight: '1080P · 11 EPISODES',
     line1: '零基础装机',
     line2: '全流程必修课',
-    hookHtml: '3D 电影级拆解 · <em>从八大件到一次点亮</em>',
+    hookHtml: 'Three.js PBR 2.0 拆解 · <em>从采购配单到一次点亮</em>',
     chips: [
       { text: 'CPU 防歪针' },
       { text: '12V-2x6 防烧', danger: true },
       { text: '纯净 Win11' }
     ],
-    footerTech: 'EP01 – EP10 COMPLETE SERIES  ·  3D HARDWARE CINEMATICS',
+    footerTech: 'EP00 – EP10 COMPLETE SERIES  ·  THREE.JS PBR 2.0 CINEMATICS',
     accent1: '#38BDF8', accent2: '#FBBF24', accent3: '#34D399',
     glowA: 'rgba(56, 189, 248, 0.20)', glowB: 'rgba(56, 189, 248, 0.42)',
     borderC: 'rgba(56, 189, 248, 0.62)', hookHi: '#FBBF24'
   },
   {
+    id: 'ep00',
+    outName: 'EP00_buying_guide_cover.png',
+    badge: 'EP00 / 11',
+    subLabel: '采购配单先导篇',
+    topRight: '1080P · PBR 2.0 3D',
+    line1: '装机采购指南',
+    line2: '预算搭配防坑',
+    hookHtml: '拒绝高价低配与矿卡！<em>预算 · 兼容 · 验货全清单</em>',
+    chips: [
+      { text: '预算黄金比' },
+      { text: '防买错DDR5' },
+      { text: '避坑矿卡翻新', danger: true }
+    ],
+    footerTech: 'EP00 BUYING GUIDE  ·  BUDGET, COMPATIBILITY & CHANNEL AUDIT',
+    accent1: '#FBBF24', accent2: '#38BDF8', accent3: '#34D399',
+    glowA: 'rgba(251, 191, 36, 0.22)', glowB: 'rgba(251, 191, 36, 0.44)',
+    borderC: 'rgba(251, 191, 36, 0.64)', hookHi: '#38BDF8'
+  },
+  {
     id: 'ep01',
     outName: 'EP01_overview_cover.png',
-    badge: 'EP01 / 10',
+    badge: 'EP01 / 11',
     subLabel: '装机总览篇',
     topRight: '1080P · 3D 硬件拆解',
     line1: '装机全景图',
@@ -63,7 +82,7 @@ const COVERS = [
   {
     id: 'ep02',
     outName: 'EP02_cpu_mobo_cover.png',
-    badge: 'EP02 / 10',
+    badge: 'EP02 / 11',
     subLabel: 'CPU 安装实战',
     topRight: '1080P · 3D 微距拆解',
     line1: 'CPU 安装',
@@ -82,7 +101,7 @@ const COVERS = [
   {
     id: 'ep03',
     outName: 'EP03_ram_ssd_cover.png',
-    badge: 'EP03 / 10',
+    badge: 'EP03 / 11',
     subLabel: '内存与固态实战',
     topRight: '1080P · 3D 硬件拆解',
     line1: '内存与固态',
@@ -101,7 +120,7 @@ const COVERS = [
   {
     id: 'ep04',
     outName: 'EP04_cooler_paste_cover.png',
-    badge: 'EP04 / 10',
+    badge: 'EP04 / 11',
     subLabel: '散热与硅脂实战',
     topRight: '1080P · 3D 硬件拆解',
     line1: '散热与硅脂',
@@ -120,7 +139,7 @@ const COVERS = [
   {
     id: 'ep05',
     outName: 'EP05_case_standoff_cover.png',
-    badge: 'EP05 / 10',
+    badge: 'EP05 / 11',
     subLabel: '机箱入箱实战',
     topRight: '1080P · 3D 硬件拆解',
     line1: '机箱与铜柱',
@@ -139,7 +158,7 @@ const COVERS = [
   {
     id: 'ep06',
     outName: 'EP06_psu_cables_cover.png',
-    badge: 'EP06 / 10',
+    badge: 'EP06 / 11',
     subLabel: '电源与走线实战',
     topRight: '1080P · 3D 硬件拆解',
     line1: '全模组电源',
@@ -158,7 +177,7 @@ const COVERS = [
   {
     id: 'ep07',
     outName: 'EP07_gpu_install_cover.png',
-    badge: 'EP07 / 10',
+    badge: 'EP07 / 11',
     subLabel: '显卡防烧实战',
     topRight: '1080P · 3D 硬件拆解',
     line1: '显卡与防烧',
@@ -177,7 +196,7 @@ const COVERS = [
   {
     id: 'ep08',
     outName: 'EP08_front_panel_cover.png',
-    badge: 'EP08 / 10',
+    badge: 'EP08 / 11',
     subLabel: '跳线与理线实战',
     topRight: '1080P · 3D 硬件拆解',
     line1: '跳线与理线',
@@ -196,7 +215,7 @@ const COVERS = [
   {
     id: 'ep09',
     outName: 'EP09_first_boot_cover.png',
-    badge: 'EP09 / 10',
+    badge: 'EP09 / 11',
     subLabel: '首次通电排障',
     topRight: '1080P · 3D 排障指南',
     line1: '首次点亮',
@@ -235,14 +254,21 @@ const COVERS = [
 
 function findBrowser() {
   const list = [
+    process.env.CHROME_PATH,
     process.env.ProgramFiles && resolve(process.env.ProgramFiles, 'Google/Chrome/Application/chrome.exe'),
     process.env['ProgramFiles(x86)'] && resolve(process.env['ProgramFiles(x86)'], 'Google/Chrome/Application/chrome.exe'),
     process.env.LOCALAPPDATA && resolve(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
     process.env['ProgramFiles(x86)'] && resolve(process.env['ProgramFiles(x86)'], 'Microsoft/Edge/Application/msedge.exe'),
-    process.env.ProgramFiles && resolve(process.env.ProgramFiles, 'Microsoft/Edge/Application/msedge.exe')
+    process.env.ProgramFiles && resolve(process.env.ProgramFiles, 'Microsoft/Edge/Application/msedge.exe'),
+    '/usr/bin/google-chrome',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser',
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'
   ].filter(Boolean);
   for (const c of list) if (existsSync(c)) return c;
-  throw new Error('找不到 Chrome 或 Edge 浏览器');
+  throw new Error('找不到 Chrome 或 Edge 浏览器（可设置 CHROME_PATH 环境变量）');
 }
 
 function findArtUrl(id) {

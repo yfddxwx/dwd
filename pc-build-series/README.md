@@ -56,7 +56,24 @@ node pc-build-series/tools/mix-episode.mjs --ep ep01-overview
 ---
 
 ## 输出产物位置
-- **带配音成片**：`episodes/<ep>/final/<ep>-1080p-VO.mp4`
-- **纯画面+BGM版**：`episodes/<ep>/final/<ep>-1080p-BGM.mp4`
+- **PBR 2.0 终版成片**：`episodes/<ep>/final/<ep>-PBR2-1080p30-VO.mp4`
 - **外挂字幕**：`episodes/<ep>/final/<ep>.srt`
-- **质检关键帧**：`episodes/<ep>/snaps/`
+- **全套 12 张 16:9 封面**：`covers/final/`（总封面 + `EP00`–`EP10`）
+- **质检关键帧**：`three-pbr2/<ep>/snaps/` / `episodes/<ep>/snaps/`
+
+### Three.js PBR 2.0 渲染与封面导出
+```powershell
+# 安装 Three.js 依赖（仅需一次）
+npm --prefix pc-build-series ci
+
+# 渲染 EP00、EP01、EP03–EP10 任意分集 PBR 2.0 关键帧 / 视频
+node pc-build-series/tools/render-three-episode.mjs --ep ep04-cooler-paste --mode snap
+node pc-build-series/tools/render-three-episode.mjs --ep ep04-cooler-paste --mode video --fps 30
+
+# 渲染 EP02 独立 PBR 2.0 舞台
+node pc-build-series/tools/render-three-ep02.mjs --mode video --fps 30
+
+# 批量导出全套 12 张 16:9 封面（支持 Windows / Linux / macOS）
+node pc-build-series/tools/render-covers.mjs
+```
+

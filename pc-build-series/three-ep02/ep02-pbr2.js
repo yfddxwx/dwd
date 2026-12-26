@@ -1328,7 +1328,7 @@ function drawTopHUD(t, activeIdx) {
   ctx.font = `800 20px ${K.FONT_MONO}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillText('EP02 / 10', 100, 45);
+  ctx.fillText('EP02 / 11', 100, 45);
 
   ctx.fillStyle = '#F8FAFC';
   ctx.font = `700 21px ${K.FONT_CN}`;

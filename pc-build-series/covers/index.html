@@ -10,7 +10,7 @@
       height: 1080px;
       overflow: hidden;
       background: #04070E;
-      font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans SC", "Segoe UI", sans-serif;
+      font-family: "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", "Segoe UI", sans-serif;
       color: #F8FAFC;
       -webkit-font-smoothing: antialiased;
     }
@@ -144,7 +144,7 @@
       border-radius: 12px;
       background: linear-gradient(135deg, var(--accent-1, #38BDF8), var(--accent-2, #22D3EE));
       color: #05101E;
-      font-family: "JetBrains Mono", Consolas, "Microsoft YaHei", sans-serif;
+      font-family: "JetBrains Mono", Consolas, "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
       font-size: 28px;
       font-weight: 900;
       letter-spacing: 0.04em;
@@ -285,7 +285,7 @@
 
     <div id="typo">
       <div class="top-meta">
-        <div class="ep-pill" id="ep-pill">EP01 / 10</div>
+        <div class="ep-pill" id="ep-pill">EP01 / 11</div>
         <div class="series-label">零基础装机必修课</div>
         <div class="series-sep"></div>
         <div class="series-sub" id="series-sub">3D 硬件拆解</div>
@@ -321,7 +321,16 @@
         const M4 = gl3d.M4;
         const t = 4.2;
 
-        if (id === 'ep03') {
+        if (id === 'ep00') {
+          gl3d.beginFrame({ t, eye: [-1.15, 2.05, 7.2], target: [-1.05, 0.08, 0], fov: 35, floorY: -1.72, accent: [0.98, 0.72, 0.14] });
+          gl3d.drawMotherboard3D(M4.compose(0.88, 0.56, -0.95, 0.26, -0.38, 0.03, 0.82, 0.82, 0.82), { highlight: 'cpu', ramA2B2: true });
+          gl3d.drawCPU3D(M4.compose(-0.22, 1.12, 0.28, 0.34, -0.32, 0.06, 1.15, 1.15, 1.15), { glow: 1.0 });
+          gl3d.drawRAM3D(M4.compose(2.12, 0.86, 0.12, 0.14, -0.46, 0.04, 1.02, 1.02, 1.02));
+          gl3d.drawM2SSD3D(M4.compose(-0.18, 0.18, 0.82, 0.24, -0.24, 0.06, 0.82, 0.82, 0.82), { glow: true });
+          gl3d.drawGPU3D(M4.compose(0.32, -0.84, 0.86, Math.PI / 2 - 0.36, -0.28, -0.04, 0.84, 0.84, 0.84), { fansOnBoth: true, spin: 5.2 });
+          gl3d.drawPSU3D(M4.compose(2.12, -0.92, -0.18, 0.14, -0.46, 0, 0.78, 0.78, 0.78));
+          gl3d.endFrame({ showFloor: true });
+        } else if (id === 'ep03') {
           gl3d.beginFrame({ t, eye: [-1.15, 2.35, 6.6], target: [-1.05, 0.12, 0], fov: 35, floorY: -1.65, accent: [0.10, 0.95, 0.62] });
           gl3d.drawDimmBank3D(M4.compose(0.75, 0.42, -0.45, 0.14, -0.34, 0, 0.82, 0.82, 0.82), {
             showSticks: true, stickLift: 0.42, highlightA2B2: true, showNotchLaser: true, latchOpen: 0.62
